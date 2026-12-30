@@ -53,23 +53,26 @@ export function SeatPreview({
   initialOpen = false,
   label,
   controls,
+  quickContent,
 }: {
   seat: StadiumSeat;
   picking: SeatPicking;
   initialOpen?: boolean;
   label?: string;
   controls?: ReactNode;
+  quickContent?: ReactNode;
 }) {
   const [open, setOpen] = useState(initialOpen);
   const [flat, setFlat] = useState(false);
   const [supports3D, setSupports3D] = useState<boolean | null>(null);
+  const quick = quickContent !== undefined;
   useEffect(() => {
-    if (open && supports3D === null) {
+    if (open && !quick && supports3D === null) {
       const context = document.createElement("canvas").getContext("webgl2");
       setSupports3D(Boolean(context));
       context?.getExtension("WEBGL_lose_context")?.loseContext();
     }
-  }, [open, supports3D]);
+  }, [open, quick, supports3D]);
   if (!hasPosition(seat)) return <p>Seat coordinates are unavailable.</p>;
   return (
     <div>
@@ -83,7 +86,7 @@ export function SeatPreview({
           <div className="preview-heading">
             <div>
               {!controls && <p className="kicker">SEAT PREVIEW</p>}
-              <h3>Simulated view</h3>
+              <h3>{quick ? "Quick pick" : "Simulated view"}</h3>
             </div>
             {label && <strong aria-live="polite">{label}</strong>}
           </div>
@@ -92,50 +95,59 @@ export function SeatPreview({
           )}
           <div className={controls ? "explorer-layout" : undefined}>
             <div className={controls ? "explorer-viewer" : undefined}>
-              {picking.booking && picking.explorer?.mode === "seat" && (
-                <button
-                  className="checkout-action back-to-seats"
-                  onClick={picking.explorer.showStand}
-                >
-                  <span aria-hidden="true">← </span>Back to seats
-                </button>
-              )}
-              {controls && !supports3D && supports3D !== null && (
-                <p role="status">
-                  3D is unavailable. Use the stand and seat menus or the 2D map.
-                </p>
-              )}
-
-              {!controls && supports3D && (
-                <button onClick={() => setFlat(!flat)}>
-                  {flat ? "Show 3D view" : "Show 2D view"}
-                </button>
-              )}
-              {supports3D === null ? (
-                <p>Opening stadium…</p>
-              ) : flat || !supports3D ? (
-                picking.explorer && picking.explorer.mode !== "seat" ? (
-                  <p>Choose a seat to see its sightline.</p>
-                ) : (
-                  <Overhead seat={seat} />
-                )
+              {quick ? (
+                quickContent
               ) : (
-                <Boundary fallback={<Overhead seat={seat} />}>
-                  <Scene seat={seat} picking={picking} />
-                </Boundary>
+                <>
+                  {picking.booking && picking.explorer?.mode === "seat" && (
+                    <button
+                      className="checkout-action back-to-seats"
+                      onClick={picking.explorer.showStand}
+                    >
+                      <span aria-hidden="true">← </span>Back to seats
+                    </button>
+                  )}
+                  {controls && !supports3D && supports3D !== null && (
+                    <p role="status">
+                      3D is unavailable. Use the stand and seat menus or the 2D
+                      map.
+                    </p>
+                  )}
+
+                  {!controls && supports3D && (
+                    <button onClick={() => setFlat(!flat)}>
+                      {flat ? "Show 3D view" : "Show 2D view"}
+                    </button>
+                  )}
+                  {supports3D === null ? (
+                    <p>Opening stadium…</p>
+                  ) : flat || !supports3D ? (
+                    picking.explorer && picking.explorer.mode !== "seat" ? (
+                      <p>Choose a seat to see its sightline.</p>
+                    ) : (
+                      <Overhead seat={seat} />
+                    )
+                  ) : (
+                    <Boundary fallback={<Overhead seat={seat} />}>
+                      <Scene seat={seat} picking={picking} />
+                    </Boundary>
+                  )}
+                </>
               )}
             </div>
             {controls && (
               <aside aria-label="Choose your seat">
                 {controls}
-                {supports3D && (flat || picking.explorer?.mode === "seat") && (
-                  <button
-                    className="view-toggle"
-                    onClick={() => setFlat(!flat)}
-                  >
-                    {flat ? "Show 3D view" : "Show 2D view"}
-                  </button>
-                )}
+                {!quick &&
+                  supports3D &&
+                  (flat || picking.explorer?.mode === "seat") && (
+                    <button
+                      className="view-toggle"
+                      onClick={() => setFlat(!flat)}
+                    >
+                      {flat ? "Show 3D view" : "Show 2D view"}
+                    </button>
+                  )}
               </aside>
             )}
           </div>

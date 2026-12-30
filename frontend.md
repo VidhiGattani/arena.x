@@ -103,3 +103,12 @@ My tickets displays active waitlist offers above admission tickets. The
 countdown uses server time and disables claiming at expiry. Refund cards
 distinguish queued requests, provider processing, and completed refunds.
 Each ticket opens step-free or standard directions in one click.
+
+On narrow screens, match booking opens in **Quick pick** with the 2D map and
+seat list. **Explore in 3D** loads the stadium on demand. Both modes share the
+same selection. **Best available seats** searches all listed stands for up to
+six consecutive seats in one row, respects seat filters and the group budget,
+and ranks by distance and viewing angle. Consecutive seats separated by more
+than two metres are excluded to avoid grouping across an aisle. When a seat
+becomes unavailable, the summary keeps the other seats and suggests nearby
+replacements in the same stand. The server verifies every hold at checkout.

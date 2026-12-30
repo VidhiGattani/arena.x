@@ -73,12 +73,14 @@ export function SeatMap({
   visible,
   unavailable,
   selected,
+  selectedIds,
   select,
 }: {
   seats: ({ id: number } & Position)[];
   visible: Set<number>;
   unavailable?: Set<number>;
   selected: number | null;
+  selectedIds?: ReadonlySet<number>;
   select: (id: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -130,7 +132,7 @@ export function SeatMap({
           ctx.lineTo(p.x - 4, p.y + 4);
           ctx.stroke();
         }
-        if (p.id === selected) {
+        if (p.id === selected || selectedIds?.has(p.id)) {
           ctx.strokeStyle = "#142c22";
           ctx.strokeRect(p.x - 6, p.y - 6, 12, 12);
         }
@@ -140,7 +142,7 @@ export function SeatMap({
     const observer = new ResizeObserver(draw);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [seats, visible, selected, unavailable]);
+  }, [seats, visible, selected, selectedIds, unavailable]);
   return (
     <figure className="seat-plan">
       <figcaption>

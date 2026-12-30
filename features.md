@@ -17,9 +17,15 @@
 - V1: sign-in, match list, seat map, payment, "my tickets", gate scanner, minimal admin data load
 - V2: booking cancellation and refund (the waitlist needs freed seats)
 
+## Approved booking improvements
+
+- Best available adjacent groups within a total budget.
+- Mobile-first 2D Quick pick, with 3D exploration on demand.
+- Nearby replacement suggestions when a selected seat becomes unavailable.
+
 ## Not approved yet
 Seat comparison, obstruction check, sun forecast, plain-language search, virtual waiting room,
-group "best available", split payment, resale and transfer, dynamic pricing.
+split payment, resale and transfer, dynamic pricing.
 
 ## Roadmap
 1. Schema, seat data, sign-in, seat map

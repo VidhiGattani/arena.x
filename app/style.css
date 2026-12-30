@@ -872,3 +872,54 @@ li img {
 .wallet-footer {
   margin-top: 14px;
 }
+
+.seat-view-switch,
+.group-fields,
+.seat-recovery [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.seat-view-switch {
+  margin: 0 0 10px;
+}
+.seat-view-switch button {
+  min-height: 44px;
+}
+.seat-view-switch button[aria-pressed="true"] {
+  background: #244c3c;
+  color: white;
+  border-color: #244c3c;
+}
+.seat-recommendations,
+.seat-recovery {
+  font-size: 0.88rem;
+}
+.group-fields label {
+  flex: 1 1 85px;
+}
+.group-fields input,
+.group-fields select {
+  width: 100%;
+  min-width: 0;
+}
+.seat-recommendations li {
+  background: #fffefa;
+  border: 1px solid #ccd8ca;
+  border-radius: 8px;
+  padding: 9px;
+}
+.seat-recommendations button,
+.seat-recovery button {
+  font-size: 0.82rem;
+}
+.seat-recovery {
+  background: #fcf1df;
+  border: 1px solid #efe0c6;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+.seat-recovery p {
+  margin: 0 0 7px;
+}

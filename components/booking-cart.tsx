@@ -45,7 +45,7 @@ export function BookingCart({
               encodeURIComponent(location.pathname + location.search),
           );
         }
-        if (error.status === 409) onConflict();
+        if (error.code === "SEAT_TAKEN") onConflict();
       }
       setBusy(false);
     }

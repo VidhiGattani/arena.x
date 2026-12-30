@@ -180,15 +180,15 @@
     "semantic_hash": ""
   },
   "features.md": {
-    "mtime": 1798654656.5256464,
-    "seen": 1798654665.120188,
-    "ast_hash": "b9e592f336c27b5c2898c49217f82771",
+    "mtime": 1798655371.3424392,
+    "seen": 1798655372.291873,
+    "ast_hash": "17fd33524d1a392075a4b977515a328c",
     "semantic_hash": ""
   },
   "frontend.md": {
-    "mtime": 1798654656.5260901,
-    "seen": 1798654665.120189,
-    "ast_hash": "5d57f960ed9a312685934e997d3102b6",
+    "mtime": 1798655371.3465598,
+    "seen": 1798655372.291873,
+    "ast_hash": "698ac48519d25071d9a808b37c40db63",
     "semantic_hash": ""
   },
   "hosting.md": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "components/catalog.tsx": {
-    "mtime": 1798652617.7688484,
-    "seen": 1798652705.174853,
-    "ast_hash": "4f8ddf3e9bb0286dec70ad16b52cffa1",
+    "mtime": 1798655355.0716417,
+    "seen": 1798655372.29183,
+    "ast_hash": "59ce0d6a5bb8e6fb1ee6340cdc56e3d9",
     "semantic_hash": ""
   },
   "playwright.config.ts": {
@@ -270,15 +270,15 @@
     "semantic_hash": ""
   },
   "components/seat-preview.tsx": {
-    "mtime": 1798652380.7781916,
-    "seen": 1798652389.2946298,
-    "ast_hash": "b1fbc1482f25fb945a2ae14619d6f0a9",
+    "mtime": 1798655309.5906432,
+    "seen": 1798655372.2918332,
+    "ast_hash": "b02b64e83eea6984ebb95eb6a4035892",
     "semantic_hash": ""
   },
   "components/stadium-map.tsx": {
-    "mtime": 1798141282.6304803,
-    "seen": 1798141481.792914,
-    "ast_hash": "82e00100323cbc7edae5d62f96856883",
+    "mtime": 1798655261.4500527,
+    "seen": 1798655372.2918358,
+    "ast_hash": "15350b2816555a393ddf19f95200ccd8",
     "semantic_hash": ""
   },
   "components/stadium-scene.tsx": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "components/booking-cart.tsx": {
-    "mtime": 1798385199.9373202,
-    "seen": 1798385211.715543,
-    "ast_hash": "0b2b87354c290e56aebbd4480ab523e4",
+    "mtime": 1798655261.4497461,
+    "seen": 1798655372.29183,
+    "ast_hash": "4342a4f85fc12b82deca584605301478",
     "semantic_hash": ""
   },
   "components/checkout.tsx": {
@@ -390,9 +390,9 @@
     "semantic_hash": ""
   },
   "lib/browser-api.ts": {
-    "mtime": 1798141282.5369012,
-    "seen": 1798141481.792924,
-    "ast_hash": "ebaf0b668a2e7f2b177d238f7efdc20c",
+    "mtime": 1798655261.4495988,
+    "seen": 1798655372.29185,
+    "ast_hash": "bdfda8ec5fa5561b063d479bf6ba0c8d",
     "semantic_hash": ""
   },
   "lib/domain/signatures.ts": {
@@ -507,6 +507,30 @@
     "mtime": 1798654621.5932138,
     "seen": 1798654665.12011,
     "ast_hash": "f6aa338e2b138cf6070726927b8743ba",
+    "semantic_hash": ""
+  },
+  "components/seat-recommendations.tsx": {
+    "mtime": 1798655309.6247587,
+    "seen": 1798655372.291834,
+    "ast_hash": "994869b9240a2e8264e8b9737ec3d781",
+    "semantic_hash": ""
+  },
+  "lib/domain/seat-options.ts": {
+    "mtime": 1798655355.823271,
+    "seen": 1798655372.291857,
+    "ast_hash": "26e0393e4c3e26d1a6f7f98b7dd3551c",
+    "semantic_hash": ""
+  },
+  "tests/e2e/quick-pick.spec.ts": {
+    "mtime": 1798655355.8468766,
+    "seen": 1798655372.291863,
+    "ast_hash": "cd8b8c2d31a42f8f5d5f7fa8a676d024",
+    "semantic_hash": ""
+  },
+  "tests/unit/seat-options.test.ts": {
+    "mtime": 1798655355.8338265,
+    "seen": 1798655372.2918668,
+    "ast_hash": "456814565299680ccaecd2be3b578e0b",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

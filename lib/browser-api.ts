@@ -2,6 +2,7 @@ export class RequestError extends Error {
   constructor(
     public status: number,
     message: string,
+    public code?: string,
   ) {
     super(message);
   }
@@ -23,6 +24,7 @@ export async function request<T>(
     throw new RequestError(
       response.status,
       data.error?.message ?? data.message ?? "Please try again.",
+      data.error?.code,
     );
   return data;
 }
