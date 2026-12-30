@@ -54,7 +54,7 @@ writes a durable refund request while invalidating the booking's tickets.
 PostgreSQL stores FIFO offers by match and stand. A freed seat is reserved
 for the first fan for 15 minutes. Claiming the offer creates the checkout
 hold with the same deadline. The maintenance job advances expired offers
-and retries pending refunds. Resend can notify fans when configured.
+and retries pending refunds.
 
 ## Security
 Rate limit sign-in, hold and checkout; bot challenge on sale pages; ownership checks on

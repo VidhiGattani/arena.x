@@ -4,7 +4,7 @@ Cricket stadium ticketing with a simulated 3D seat view. V1 covers one stadium.
 
 ## Backend status
 
-The initial backend provides health checks, match and seat catalog reads, and Better Auth email and password authentication with email verification. The PostgreSQL schema includes the unique index that prevents two active bookings for the same match and seat.
+The initial backend provides health checks, match and seat catalog reads, and Better Auth email and password authentication. The PostgreSQL schema includes the unique index that prevents two active bookings for the same match and seat.
 
 V1 includes timed seat holds, idempotent order creation, signature-verified demo payment events, a ticket wallet and one-time gate admission.
 
@@ -12,7 +12,7 @@ V1 includes timed seat holds, idempotent order creation, signature-verified demo
 
 1. Install Node.js 22 and enable Corepack.
 2. Run `corepack pnpm install --frozen-lockfile`.
-3. Copy `.env.example` to `.env.local`. Set a PostgreSQL connection string and a random `BETTER_AUTH_SECRET` of at least 32 characters. Set `BETTER_AUTH_URL` to the URL you use locally. Email verification also needs a Resend API key and a verified sender address.
+3. Copy `.env.example` to `.env.local`. Set a PostgreSQL connection string and a random `BETTER_AUTH_SECRET` of at least 32 characters. Set `BETTER_AUTH_URL` to the URL you use locally.
 4. Set `DATABASE_URL` in your shell to the same database URL, then run `corepack pnpm db:migrate`. Drizzle Kit reads the shell environment. Keep credentials out of source control.
 5. Run `corepack pnpm dev` and open the URL printed by Next.js.
 
@@ -49,7 +49,6 @@ for **Production**.
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Upstash credentials for seat holds |
 | `BETTER_AUTH_SECRET` | Random secret with at least 32 characters |
 | `BETTER_AUTH_URL` | Full production HTTPS origin, such as `https://arenax.vercel.app` |
-| `RESEND_API_KEY`, `EMAIL_FROM` | Resend credentials and a verified sender for sign-up emails |
 | `ARENAX_MAINTENANCE_TOKEN` | Shared secret for the V2 maintenance scheduler, if used |
 
 Run the migration and import a match from a trusted shell with the hosted
@@ -80,10 +79,6 @@ Fans sign in at `/sign-in`, hold seats from a match, pay at checkout and open
 their signed QR at `/tickets`. Staff use `/scan` with a camera or QR reader.
 A database administrator assigns the staff role to a verified user. The sample
 at `/stadium` is independent of bookable match inventory.
-
-For local email testing, `ARENAX_LOCAL_MAILBOX` can point to a private file
-outside the project. When the auth origin is localhost or 127.0.0.1 and SSM is
-disabled, verification links are delivered there. Keep this file private.
 
 ## Catalog import
 
@@ -121,10 +116,8 @@ The demo gateway records the refund locally.
 
 Schedule `pnpm booking:maintain` every minute from an existing scheduler with
 `BETTER_AUTH_URL` and a matching `ARENAX_MAINTENANCE_TOKEN`. The app also reads
-the token from its encrypted runtime configuration. This advances expired
-offers, retries refund submissions and sends offer notifications when Resend
-is configured. The offer itself lives in PostgreSQL and can be claimed from
-My tickets within 15 minutes. [Resend idempotency](https://resend.com/changelog/idempotency-keys)
+the token from its encrypted runtime configuration. This advances expired offers and retries refund submissions. The offer itself
+lives in PostgreSQL and can be claimed from My tickets within 15 minutes.
 
 Gate directions read the venue's `stadium.geometry.directions` graph. Edges
 are directed and label each segment level, stairs, ramp or lift. A step-free

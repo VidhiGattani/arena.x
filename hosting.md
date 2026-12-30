@@ -6,7 +6,7 @@ ArenaX uses [Amplify Hosting compute for Next.js SSR](https://docs.aws.amazon.co
 
 - Connect the repository to an Amplify Hosting app and select the deployment branch. Review AWS pricing before creating resources.
 - Provide a PostgreSQL database. The project design uses Neon. Run the reviewed migration against the intended database from a trusted environment before serving requests.
-- Create an encrypted AWS Systems Manager Parameter Store parameter containing a JSON object with `DATABASE_URL`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, and `EMAIL_FROM`. Include UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN for holds. Never commit the values.
+- Create an encrypted AWS Systems Manager Parameter Store parameter containing a JSON object with `DATABASE_URL` and `BETTER_AUTH_SECRET`. Include UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN for holds. Never commit the values.
 - Attach a compute role to the Amplify app with permission to read that specific parameter using `ssm:GetParameter`. If using a customer managed KMS key, grant `kms:Decrypt` for that key as well.
 - Set `ARENA_SECRET_PARAMETER` in Amplify to the parameter name and `BETTER_AUTH_URL` to the full HTTPS origin of the deployed app. These two nonsecret settings are copied to the Next.js server configuration during the build. Set the correct AWS region for the parameter and role.
 - Deploy the branch and check `/api/v1/health` for the server, `/api/v1/health/ready` for PostgreSQL connectivity, and `/api/v1/matches` for catalog access. Configure the final domain and update the auth URL if it changes.

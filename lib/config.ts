@@ -4,7 +4,6 @@ const secretSchema = z.object({
   ARENAX_MAINTENANCE_TOKEN:z.string().optional(),
   REDIS_URL:z.string().optional(),
   DATABASE_URL: z.string().optional(), BETTER_AUTH_SECRET: z.string().optional(),
-  RESEND_API_KEY: z.string().optional(), EMAIL_FROM: z.string().optional(),
   UPSTASH_REDIS_REST_URL: z.string().optional(), UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
 });
 type Secrets = z.infer<typeof secretSchema>;

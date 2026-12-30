@@ -10,7 +10,7 @@
 | Payments | Built-in demo gateway | Simulated payment and refunds |
 | Auth | Better Auth | Keeps users in your own database |
 | Waitlist timers | Durable job service (V2 decision) | Durable waits |
-| Email | Resend | Ticket and waitlist messages |
+| Email | Removed | Email verification and Resend notifications removed |
 | Tests | Vitest, Playwright, k6 | Unit, browser, load |
 | CI | GitHub Actions + Amplify Git deploys | Checks before release |
 | Monitoring | Amplify logs, Sentry | Errors and latency |

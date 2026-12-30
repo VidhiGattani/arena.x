@@ -27,11 +27,7 @@ export default function SignIn() {
           callbackURL,
         },
       );
-      if (signup)
-        setMessage(
-          "Check your email for a verification link before signing in.",
-        );
-      else location.assign(callbackURL);
+      location.assign(callbackURL);
     } catch (err) {
       setMessage(explain(err));
     } finally {
