@@ -1,7 +1,7 @@
 # test-cases.md
 
 Tools: Vitest (unit), Vitest with real test Postgres and Redis (integration),
-Playwright (feature), k6 (load). The payment gateway is mocked or in test mode.
+Playwright (feature), k6 (load). Payments use the built-in demo gateway.
 
 ## Unit tests
 | ID | Area | Case | Expected |
@@ -57,8 +57,8 @@ All tests for the version pass, zero double bookings under load, and no open sec
 
 The real-storage integration suite exercises I01–I09 with an isolated
 PostgreSQL database, a dedicated Redis test database and mock payment calls.
-The HTTP/browser booking test uses the actual sign-in, hold, checkout, webhook,
-wallet and scan routes. Razorpay responses and the checkout widget are mocked.
-See [README.md](README.md) for commands. Staging payment delivery, venue
+The HTTP/browser booking test uses the actual sign-in, hold, checkout, demo payment,
+wallet and scan routes.
+See [README.md](README.md) for commands. Venue
 measurements, production load testing, security review and backup restoration
 remain launch checks.

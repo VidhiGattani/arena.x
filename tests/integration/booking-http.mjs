@@ -1,11 +1,11 @@
-// Starts its own Next production server and database. Only the gateway is mocked.
+// Starts an isolated production server with the built-in demo payment gateway.
 import { PerspectiveCamera, Vector3 } from "three";
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
-import { createHmac, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
@@ -21,8 +21,7 @@ const admin = postgres(process.env.ARENAX_TEST_POSTGRES, { max: 1 });
 const name = "arenax_http_" + randomUUID().replaceAll("-", "");
 const root = await mkdtemp(join(tmpdir(), "arenax-http-"));
 const mailbox = join(root, "mailbox.jsonl");
-const base = "http://127.0.0.1:3112",
-  webhookSecret = randomUUID();
+const base = "http://127.0.0.1:3112";
 let db, server, exit, browser;
 async function call(path, method = "GET", body, cookie, extra = {}) {
   const response = await fetch(base + path, {
@@ -88,9 +87,6 @@ try {
     BETTER_AUTH_URL: base,
     BETTER_AUTH_SECRET: randomUUID() + randomUUID(),
     ARENAX_LOCAL_MAILBOX: mailbox,
-    RAZORPAY_KEY_ID: "rzp_test_local",
-    RAZORPAY_KEY_SECRET: randomUUID(),
-    RAZORPAY_WEBHOOK_SECRET: webhookSecret,
     ARENA_SECRET_PARAMETER: "",
     NEXT_TELEMETRY_DISABLED: "1",
   };
@@ -108,8 +104,6 @@ try {
   server = spawn(
     process.execPath,
     [
-      "--require",
-      resolve("tests/support/razorpay-stub.cjs"),
       "node_modules/next/dist/bin/next",
       "start",
       "-H",
@@ -147,12 +141,6 @@ try {
     }),
   );
   const page = await context.newPage();
-  await page.route("https://checkout.razorpay.com/v1/checkout.js", (route) =>
-    route.fulfill({
-      contentType: "application/javascript",
-      body: "window.Razorpay=class {constructor(options){this.options=options}open(){this.options.handler({})}close(){}}",
-    }),
-  );
   await page.goto(base + "/matches/" + match.id + "/seats");
   const standNames = [
     "North-east stand",
@@ -270,15 +258,15 @@ try {
 
   assert.equal(held.data.seats[0].seatNumber, 1);
   await page.getByText("Row A · Seat 1", { exact: true }).waitFor();
-  const orderReply = page.waitForResponse(
-    (r) =>
-      r.url() === base + "/api/v1/orders" && r.request().method() === "POST",
+  await page.getByText("Demo payment · No money will be charged.").waitFor();
+  const order = await call(
+    "/api/v1/orders",
+    "POST",
+    { holdId: id },
+    fan.cookie,
+    { "Idempotency-Key": id },
   );
-  await page.getByRole("button", { name: /Pay ₹/ }).click();
-  const response = await orderReply;
-  const order = { status: response.status(), data: await response.json() };
   assert.equal(order.status, 200);
-  await page.getByText("Waiting for payment confirmation.").waitFor();
   const repeat = await call(
     "/api/v1/orders",
     "POST",
@@ -286,44 +274,26 @@ try {
     fan.cookie,
     { "Idempotency-Key": id },
   );
-  assert.equal(repeat.data.gatewayOrderId, order.data.gatewayOrderId);
+  assert.deepEqual(repeat.data, order.data);
   assert.deepEqual(
     (await call("/api/v1/tickets", "GET", undefined, fan.cookie)).data.tickets,
     [],
   );
-  const body = {
-    event: "payment.captured",
-    payload: {
-      payment: {
-        entity: {
-          status: "captured",
-          id: "pay_test",
-          order_id: order.data.gatewayOrderId,
-          amount: order.data.amountPaise,
-          currency: "INR",
-        },
-      },
-    },
-  };
-  const eventId = randomUUID(),
-    sig = createHmac("sha256", webhookSecret)
-      .update(JSON.stringify(body))
-      .digest("hex");
-  for (const [signature, expected] of [
-    ["invalid", 401],
-    [sig, 200],
-    [sig, 200],
-  ])
-    assert.equal(
-      (
-        await call("/api/v1/webhooks/razorpay", "POST", body, undefined, {
-          "x-razorpay-signature": signature,
-          "x-razorpay-event-id": eventId,
-        })
-      ).status,
-      expected,
-    );
+  const paymentPath = "/api/v1/orders/" + id + "/demo-payment";
+  assert.equal(
+    (await call(paymentPath, "POST", { outcome: "success" }, staff.cookie))
+      .status,
+    404,
+  );
+  await page.getByRole("button", { name: /Pay ₹/ }).click();
   await page.getByRole("heading", { name: "Booking confirmed" }).waitFor();
+  const paid = await call(
+    paymentPath,
+    "POST",
+    { outcome: "failure" },
+    fan.cookie,
+  );
+  assert.equal(paid.data.status, "confirmed");
   const qrImage = page.getByRole("img", {
     name: "Ticket QR for row A, seat 1",
   });
@@ -348,6 +318,15 @@ try {
   assert.equal(stepFree.status, 200);
   assert.ok(stepFree.data.steps.some((step) => step.kind === "ramp"));
   assert.ok(stepFree.data.steps.every((step) => step.kind !== "stairs"));
+  const standard = await call(
+    directions.replace("true", "false"),
+    "GET",
+    undefined,
+    fan.cookie,
+  );
+  assert.equal(standard.status, 200);
+  assert.ok(standard.data.steps.some((step) => step.kind === "stairs"));
+  assert.ok(standard.data.metres < stepFree.data.metres);
   const path = "/api/v1/tickets/" + tickets[0].id + "/qr";
   assert.equal((await call(path, "GET", undefined, staff.cookie)).status, 404);
   const qr = await call(path, "GET", undefined, fan.cookie);

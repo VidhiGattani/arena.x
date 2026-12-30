@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { GateDirections } from "./ticket-extras";
 import Image from "next/image";
-import Script from "next/script";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { request, explain, rupees, RequestError } from "@/lib/browser-api";
@@ -18,17 +17,7 @@ type Hold = {
   expiresAt: number;
   matchId: number;
   serverNow: number;
-  paymentsConfigured: boolean;
 };
-type Gateway = { gatewayOrderId: string; keyId: string; amountPaise: number };
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => {
-      open: () => void;
-      close: () => void;
-    };
-  }
-}
 type ConfirmedSeat = {
   id: string;
   title: string;
@@ -82,10 +71,7 @@ function ConfirmedTicket({ ticket }: { ticket: ConfirmedSeat }) {
 export function Checkout({ id }: { id: string }) {
   const [now, setNow] = useState(Date.now),
     [busy, setBusy] = useState(false),
-    [message, setMessage] = useState(""),
-    [ready, setReady] = useState(false),
-    [submitted, setSubmitted] = useState(false);
-  const modal = useRef<{ close: () => void } | null>(null);
+    [message, setMessage] = useState("");
   const hold = useQuery({
     queryKey: ["hold", id],
     queryFn: async () => {
@@ -113,59 +99,28 @@ export function Checkout({ id }: { id: string }) {
   }, []);
   const h = hold.data,
     seconds = h ? Math.max(0, Math.ceil((h.localExpiry - now) / 1000)) : 0;
-  useEffect(() => {
-    if (seconds === 0) {
-      modal.current?.close();
-      modal.current = null;
-    }
-  }, [seconds]);
-  async function pay() {
-    if (!seconds || !window.Razorpay) return;
+  async function pay(outcome: "success" | "failure") {
+    if (!seconds || busy) return;
     setBusy(true);
     setMessage("");
     try {
-      const g = await request<Gateway>(
+      await request(
         "/api/v1/orders",
         "POST",
         { holdId: id },
         { "Idempotency-Key": id },
       );
-      const refreshed = await hold.refetch();
-      if (
-        refreshed.isError ||
-        !refreshed.data ||
-        refreshed.data.localExpiry <= Date.now()
-      )
-        throw new Error("This hold has expired.");
-      const widget = new window.Razorpay({
-        key: g.keyId,
-        order_id: g.gatewayOrderId,
-        amount: g.amountPaise,
-        currency: "INR",
-        name: "ArenaX",
-        handler: () => {
-          modal.current = null;
-          setSubmitted(true);
-          setBusy(false);
-          void order.refetch();
-        },
-        modal: {
-          ondismiss: () => {
-            modal.current = null;
-            setBusy(false);
-          },
-        },
-      });
-      modal.current = widget;
-      widget.open();
-    } catch (e) {
-      setMessage(explain(e));
+      await request(`/api/v1/orders/${id}/demo-payment`, "POST", { outcome });
+      await order.refetch();
+    } catch (error) {
+      setMessage(explain(error));
+      await order.refetch();
+    } finally {
       setBusy(false);
     }
   }
   const status = order.data?.status;
-  const waiting =
-    status !== "failed" && (submitted || (!seconds && status === "pending"));
+  const waiting = !seconds && status === "pending";
   const timer = seconds
     ? Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0")
     : "0:00";
@@ -207,15 +162,14 @@ export function Checkout({ id }: { id: string }) {
           </>
         ) : status === "refund_pending" || status === "refunded" ? (
           <p>
-            Payment received. Your refund is{" "}
+            Your demo refund is{" "}
             {status === "refunded" ? "complete" : "being processed"}.
           </p>
         ) : (
           <>
             {status === "failed" && (
               <p role="alert">
-                Payment failed. You can choose seats again once the hold
-                expires.
+                Demo payment failed. Choose seats again to retry.
               </p>
             )}
             {waiting && <p role="status">Waiting for payment confirmation.</p>}
@@ -253,34 +207,28 @@ export function Checkout({ id }: { id: string }) {
                   <span>Total</span>
                   <strong>{rupees(h.amountPaise)}</strong>
                 </div>
-                {!waiting && !h.paymentsConfigured && seconds > 0 && (
-                  <p>Online payment is awaiting provider configuration.</p>
-                )}
-                {h.paymentsConfigured && (
-                  <Script
-                    src="https://checkout.razorpay.com/v1/checkout.js"
-                    onReady={() => setReady(true)}
-                    onError={() =>
-                      setMessage(
-                        "Payment checkout could not load. Reload to retry.",
-                      )
-                    }
-                  />
-                )}
                 {!waiting && (
-                  <button
-                    className="checkout-action pay-action"
-                    disabled={
-                      busy ||
-                      !h.paymentsConfigured ||
-                      !seconds ||
-                      !ready ||
-                      status === "failed"
-                    }
-                    onClick={pay}
-                  >
-                    {busy ? "Opening payment…" : `Pay ${rupees(h.amountPaise)}`}
-                  </button>
+                  <>
+                    <p>Demo payment · No money will be charged.</p>
+                    <button
+                      className="checkout-action pay-action"
+                      disabled={busy || !seconds || status === "failed"}
+                      onClick={() => void pay("success")}
+                    >
+                      {busy
+                        ? "Processing demo payment…"
+                        : `Pay ${rupees(h.amountPaise)}`}
+                    </button>
+                    {!!seconds && status !== "failed" && (
+                      <button
+                        className="link-button"
+                        disabled={busy}
+                        onClick={() => void pay("failure")}
+                      >
+                        Simulate payment failure
+                      </button>
+                    )}
+                  </>
                 )}
               </>
             ) : hold.isPending ? (

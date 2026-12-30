@@ -14,18 +14,11 @@ test("checkout retains the server deadline on reload and blocks expired payment"
         amountPaise: 1055,
         expiresAt,
         serverNow,
-        paymentsConfigured: true,
       },
     }),
   );
   await page.route("**/api/v1/orders/" + id, (route) =>
     route.fulfill({ status: 404, json: { error: { message: "No order" } } }),
-  );
-  await page.route("https://checkout.razorpay.com/v1/checkout.js", (route) =>
-    route.fulfill({
-      contentType: "application/javascript",
-      body: "window.Razorpay = class {}",
-    }),
   );
   await page.goto("/checkout/" + id);
   await expect(page.getByRole("button", { name: /Pay ₹10.55/ })).toBeEnabled();
@@ -175,4 +168,26 @@ test("wallet brings seat offers, refund status and step-free directions into vie
   await page.clock.fastForward(4500);
   await expect(page.getByText("Offer expired", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Claim seat" })).toHaveCount(0);
+});
+
+test("checkout explains a failed payment and offers no ticket", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/holds/" + id, (route) =>
+    route.fulfill({
+      status: 404,
+      json: { error: { message: "Hold expired or unavailable." } },
+    }),
+  );
+  await page.route("**/api/v1/orders/" + id, (route) =>
+    route.fulfill({ json: { status: "failed" } }),
+  );
+  await page.goto("/checkout/" + id);
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    /payment failed/i,
+  );
+  await expect(
+    page.getByRole("heading", { name: "Booking confirmed" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /Ticket QR/ })).toHaveCount(0);
 });

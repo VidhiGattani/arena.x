@@ -6,7 +6,7 @@ Cricket stadium ticketing with a simulated 3D seat view. V1 covers one stadium.
 
 The initial backend provides health checks, match and seat catalog reads, and Better Auth email and password authentication with email verification. The PostgreSQL schema includes the unique index that prevents two active bookings for the same match and seat.
 
-V1 includes timed seat holds, idempotent order creation, signed payment webhooks, a ticket wallet and one-time gate admission.
+V1 includes timed seat holds, idempotent order creation, signature-verified demo payment events, a ticket wallet and one-time gate admission.
 
 ## Local setup
 
@@ -40,12 +40,10 @@ Set a local `REDIS_URL` or both Upstash REST variables. Holds last eight minutes
 Starting checkout extends an active hold once. The server permits one current
 hold of up to six seats per account. Browsing remains available during outages.
 
-Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and a separate
-`RAZORPAY_WEBHOOK_SECRET` on the server. Start with a Razorpay test account
-with automatic capture. Register the public HTTPS endpoint
-`/api/v1/webhooks/razorpay` for `payment.captured`, `payment.failed`, and
-`refund.processed`. Confirm delivery and refunds in staging before launch.
-[Webhook setup](https://razorpay.com/docs/webhooks/)
+ArenaX uses a built-in demo payment gateway. **Pay** simulates a successful
+payment. **Simulate payment failure** exercises the decline path. No card
+details, external credentials, or money are involved. The server signs and
+verifies the payment event before confirming the booking.
 
 Fans sign in at `/sign-in`, hold seats from a match, pay at checkout and open
 their signed QR at `/tickets`. Staff use `/scan` with a camera or QR reader.
@@ -69,12 +67,12 @@ Set `ARENAX_TEST_POSTGRES` to a disposable PostgreSQL server with permission
 to create databases, and `ARENAX_TEST_REDIS` to a dedicated test Redis
 database. Run `pnpm test`. Tests create and remove an isolated PostgreSQL
 database and exercise actual Redis scripts with 500 competing hold requests.
-Gateway calls are mocked. To run browser tests, build then run `pnpm test:e2e`.
+To run browser tests, build then run `pnpm test:e2e`.
 
 After a production build, use `pnpm test:booking-http` with the same test
 services and a Playwright browser. This test starts an isolated app, imports
-a fixture, verifies email, signs in, completes checkout in a browser with a
-mock Razorpay transport, posts a signed webhook, opens the wallet QR, and
+a fixture, verifies email, signs in, completes demo checkout in a browser,
+opens the wallet QR, and
 checks staff-only admission. Set `PLAYWRIGHT_CHANNEL=chrome` to use installed
 Google Chrome.
 
@@ -88,8 +86,7 @@ seats and prices are preserved. The illustrative sample fixture has four stands.
 Apply the V2 migration before starting the app. Fans can cancel an unused
 booking before the match starts from My tickets. Cancellation releases every
 seat in that booking, invalidates the QR codes and requests a full refund.
-The signed refund webhook finalizes its status.
-[Razorpay normal refunds](https://www.postman.com/razorpaydev/razorpay-public-workspace/http-request/12492020-1a737247-07f5-402f-9cae-ac8b87446258)
+The demo gateway records the refund locally.
 
 Schedule `pnpm booking:maintain` every minute from an existing scheduler with
 `BETTER_AUTH_URL` and a matching `ARENAX_MAINTENANCE_TOKEN`. The app also reads

@@ -76,10 +76,10 @@ the summary, and checkout requests the existing server hold before navigating.
 The sidebar also exposes a keyboard-friendly seat list, 2D map and filters.
 
 Checkout groups the held seat labels, countdown and server-calculated total in
-one summary. A full-width Pay button opens the payment provider, and the
+one summary. A full-width Pay button runs the demo payment, and the
 release action is secondary. The countdown is restored from the server on reload.
 
-After webhook confirmation, checkout displays the order's seats, gates and
+After the signed payment event is confirmed, checkout displays the order's seats, gates and
 rotating QR images in place. The same URL restores these details after a reload
 using the confirmed order, independently of the expired or released hold.
 

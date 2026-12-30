@@ -13,7 +13,7 @@ Errors: { "error": { "code": "SEAT_TAKEN", "message": "..." } }
 | DELETE /holds/{holdId} | owner | Release |
 | POST /orders | owner | { holdId }, header Idempotency-Key; returns gateway order |
 | GET /orders/{id} | owner | Status |
-| POST /webhooks/razorpay | signature | Payment events |
+| POST /orders/{id}/demo-payment | owner | Simulate success or failure, then process a signed server event |
 | GET /tickets | fan | My tickets |
 | GET /tickets/{id}/qr | owner | Signed code (rotating in V2) |
 | POST /tickets/validate | staff | { code }: admit or reject with reason |

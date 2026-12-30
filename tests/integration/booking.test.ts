@@ -10,6 +10,8 @@ import {
   releaseOwned,
   availability,
 } from "@/lib/booking/sales";
+import { completeDemoPayment } from "@/lib/booking/demo-payment";
+import { demoWebhookSecret } from "@/lib/booking/gateway";
 import { paymentEvent } from "@/lib/booking/payments";
 import { myTickets, ticketCode, admit } from "@/lib/booking/ticketing";
 import { signature } from "@/lib/domain/signatures";
@@ -35,9 +37,6 @@ describe.skipIf(
     match: number,
     seats: number[],
     section: number;
-  let refunds = 0,
-    creates = 0;
-  let refundFailure = false;
   beforeAll(async () => {
     const url = new URL(process.env.ARENAX_TEST_POSTGRES!);
     admin = postgres(url.href, { max: 1 });
@@ -46,9 +45,7 @@ describe.skipIf(
     vi.stubEnv("DATABASE_URL", url.href);
     vi.stubEnv("REDIS_URL", process.env.ARENAX_TEST_REDIS!);
     vi.stubEnv("ARENA_SECRET_PARAMETER", "");
-    vi.stubEnv("RAZORPAY_KEY_ID", "test");
-    vi.stubEnv("RAZORPAY_KEY_SECRET", "test");
-    vi.stubEnv("RAZORPAY_WEBHOOK_SECRET", "test-webhook");
+    vi.stubEnv("BETTER_AUTH_SECRET", "isolated-demo-auth-secret-for-tests");
     sql = postgres(url.href);
     redis = new Redis(process.env.ARENAX_TEST_REDIS!);
     await migrate(drizzle(sql), { migrationsFolder: "lib/db/migrations" });
@@ -66,23 +63,8 @@ describe.skipIf(
       await sql`insert into seats(section_id,row_label,seat_number,x,y,z,distance_m,angle_deg) select ${s.id},'A',n,0,0,70,70,0 from generate_series(1,6) n returning id`;
     seats = created.map((s) => s.id);
     await sql`insert into match_seats(match_id,seat_id,price_paise) select ${match},id,1055 from seats`;
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (url: string, options: RequestInit) => {
-        if (url.includes("/refund")) {
-          if (refundFailure) return new Response(null, { status: 503 });
-          refunds++;
-          return Response.json({ id: "test-refund" });
-        }
-        if (options.method === "GET") return Response.json({ items: [] });
-        const body = JSON.parse(String(options.body));
-        creates++;
-        return Response.json({ ...body, id: "order_" + body.receipt });
-      }),
-    );
   });
   afterAll(async () => {
-    vi.unstubAllGlobals();
     if (redis) await redis.quit();
     if (sql) {
       await (await database()).end();
@@ -94,7 +76,7 @@ describe.skipIf(
     }
     vi.unstubAllEnvs();
   });
-  const event = (id: string, eventId: string, status = "captured") => {
+  const event = async (id: string, eventId: string, status = "captured") => {
     const raw = Buffer.from(
       JSON.stringify({
         event: "payment." + status,
@@ -102,7 +84,7 @@ describe.skipIf(
           payment: {
             entity: {
               id: "pay_" + id,
-              order_id: "order_" + id,
+              order_id: "demo_" + id,
               currency: "INR",
               amount: 1055,
               status,
@@ -111,7 +93,11 @@ describe.skipIf(
         },
       }),
     );
-    return paymentEvent(raw, signature(raw, "test-webhook"), eventId);
+    return paymentEvent(
+      raw,
+      signature(raw, await demoWebhookSecret()),
+      eventId,
+    );
   };
   it("gives exactly one hold among 500 contenders and no partial multi-seat hold", async () => {
     const attempts = await Promise.allSettled(
@@ -135,7 +121,12 @@ describe.skipIf(
       checkout(actor, h.holdId, h.holdId),
     ]);
     expect(orders[0]).toEqual(orders[1]);
-    expect(creates).toBe(1);
+    expect(await sql`select id from orders where id=${h.holdId}`).toHaveLength(
+      1,
+    );
+    await expect(
+      paymentEvent(Buffer.from("{}"), "invalid", "forged"),
+    ).rejects.toMatchObject({ code: "INVALID_SIGNATURE" });
     await event(h.holdId, "failed", "failed");
     expect(await myTickets(actor)).toHaveLength(0);
     await Promise.all([
@@ -183,10 +174,10 @@ describe.skipIf(
       await event(h.holdId, "late" + i);
       await event(h.holdId, "late" + i + "again");
       const [order] = await sql`select status from orders where id=${h.holdId}`;
-      expect(order.status).toBe(conflict ? "refund_pending" : "confirmed");
+      expect(order.status).toBe(conflict ? "refunded" : "confirmed");
       if (replacement) await releaseOwned(other, replacement.holdId);
     }
-    expect(refunds).toBe(1);
+    expect(await sql`select order_id from booking_refunds`).toHaveLength(1);
   });
   it("refuses new holds and checkout when the hold store is down", async () => {
     const held = await holdSeats(actor, match, [seats[4]]);
@@ -208,7 +199,7 @@ describe.skipIf(
       await releaseOwned(actor, held.holdId);
     }
   });
-  it("cancels an unused owner booking, retries its refund and passes an expired offer to the next fan", async () => {
+  it("cancels an unused owner booking, records one demo refund and passes an expired offer to the next fan", async () => {
     const used = (await myTickets(actor)).find((t) => t.usedAt);
     const [usedOrder] =
       await sql`select b.order_id from tickets t join booking_seats b on b.id=t.booking_seat_id where t.id=${used?.id}`;
@@ -226,15 +217,9 @@ describe.skipIf(
     const first = await joinWaitlist(other, match, section);
     expect(await joinWaitlist(other, match, section)).toEqual(first);
     const second = await joinWaitlist(nextUser, match, section);
-    const previousRefunds = refunds;
-    refundFailure = true;
-    try {
-      expect(await cancelBooking(actor, h.holdId)).toEqual({
-        status: "refund_pending",
-      });
-    } finally {
-      refundFailure = false;
-    }
+    expect(await cancelBooking(actor, h.holdId)).toEqual({
+      status: "refunded",
+    });
     expect(await myTickets(actor, h.holdId)).toHaveLength(0);
     await expect(admit(actor, code)).rejects.toMatchObject({
       code: "INVALID_TICKET",
@@ -247,22 +232,9 @@ describe.skipIf(
       code: "SEAT_TAKEN",
     });
     await Promise.all([sendRefund(h.holdId), sendRefund(h.holdId)]);
-    expect(refunds).toBe(previousRefunds + 1);
-    const raw = Buffer.from(
-      JSON.stringify({
-        event: "refund.processed",
-        payload: {
-          refund: {
-            entity: {
-              payment_id: "pay_" + h.holdId,
-              receipt: h.holdId,
-              status: "processed",
-            },
-          },
-        },
-      }),
-    );
-    await paymentEvent(raw, signature(raw, "test-webhook"), "v2-refunded");
+    expect(
+      await sql`select order_id from booking_refunds where order_id=${h.holdId} and submitted_at is not null`,
+    ).toHaveLength(1);
     expect(await cancelBooking(actor, h.holdId)).toEqual({
       status: "refunded",
     });
@@ -282,5 +254,20 @@ describe.skipIf(
     await event(claim.holdId, "v2-claim");
     expect(await myTickets(nextUser, claim.holdId)).toHaveLength(1);
     expect(await myWaitlist(nextUser)).toHaveLength(0);
+  });
+  it("simulates a decline once and creates no tickets", async () => {
+    const h = await holdSeats(actor, match, [seats[5]]);
+    await checkout(actor, h.holdId, h.holdId);
+    await expect(
+      completeDemoPayment(other, h.holdId, "success"),
+    ).rejects.toMatchObject({ status: 404 });
+    expect(await completeDemoPayment(actor, h.holdId, "failure")).toEqual({
+      status: "failed",
+    });
+    expect(await completeDemoPayment(actor, h.holdId, "success")).toEqual({
+      status: "failed",
+    });
+    expect(await myTickets(actor, h.holdId)).toHaveLength(0);
+    expect((await availability(match, section)).held).not.toContain(seats[5]);
   });
 });

@@ -1,5 +1,5 @@
 import { database, lockMatch, reject } from "./common";
-import { refund } from "./gateway";
+import { isDemoOrder } from "./gateway";
 import { advanceOffers } from "./waitlist";
 
 export async function sendRefund(id: string) {
@@ -8,7 +8,15 @@ export async function sendRefund(id: string) {
     const [job] =
       await tx`select payment_id,submitted_at from booking_refunds where order_id=${id} for update`;
     if (!job || job.submitted_at) return;
-    await refund(job.payment_id, id);
+    const [order] =
+      await tx`select gateway_order_id from orders where id=${id}`;
+    if (!order || !isDemoOrder(order.gateway_order_id, id))
+      reject(
+        409,
+        "ORDER_MISMATCH",
+        "A non-demo payment requires a provider refund.",
+      );
+    await tx`update orders set status='refunded' where id=${id} and status='refund_pending'`;
     await tx`update booking_refunds set submitted_at=now() where order_id=${id}`;
   });
 }
@@ -35,6 +43,12 @@ export async function cancelBooking(user: string, id: string) {
       await tx`select t.id from tickets t join booking_seats b on b.id=t.booking_seat_id where b.order_id=${id} and t.used_at is not null`;
     if (used)
       reject(409, "ALREADY_USED", "This booking has an admitted ticket.");
+    if (!isDemoOrder(order.gateway_order_id, id))
+      reject(
+        409,
+        "ORDER_MISMATCH",
+        "A non-demo payment requires a provider refund.",
+      );
     const [payment] =
       await tx`select payload->>'payment' as id from payment_events where payload->>'order'=${order.gateway_order_id} and payload->>'event'='payment.captured' order by processed_at,event_id limit 1`;
     if (!payment?.id)
@@ -50,9 +64,13 @@ export async function cancelBooking(user: string, id: string) {
     await advanceOffers(tx, owner.match_id);
     return "refund_pending";
   });
-  if (status === "refund_pending")
-    await sendRefund(id).catch(() => {
-      /* The saved refund job is retried by maintenance. */
-    });
+  if (status === "refund_pending") {
+    try {
+      await sendRefund(id);
+      return { status: "refunded" };
+    } catch {
+      /* A saved refund is retried by maintenance. */
+    }
+  }
   return { status };
 }

@@ -1,11 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { verified } from "@/lib/domain/signatures";
-import { getSecrets, required } from "@/lib/config";
 import { owners, readHold, release } from "@/lib/redis/holds";
 import { database, lockMatch, reject } from "./common";
 import { advanceOffers } from "./waitlist";
-import { refund } from "./gateway";
+import { demoWebhookSecret, isDemoOrder } from "./gateway";
 const paymentSchema = z.object({
   id: z.string().min(1),
   order_id: z.string().min(1),
@@ -14,26 +13,10 @@ const paymentSchema = z.object({
   status: z.string(),
 });
 export async function paymentEvent(raw: Buffer, sig: string, eventId: string) {
-  const secret = required(
-    (await getSecrets()).RAZORPAY_WEBHOOK_SECRET,
-    "Webhook secret",
-  );
+  const secret = await demoWebhookSecret();
   if (!verified(raw, sig, secret))
     reject(401, "INVALID_SIGNATURE", "Signature verification failed.");
   const event = JSON.parse(raw.toString());
-  if (event.event === "refund.processed") {
-    const r = z
-      .object({
-        payment_id: z.string(),
-        receipt: z.uuid(),
-        status: z.literal("processed"),
-      })
-      .safeParse(event.payload?.refund?.entity);
-    if (!r.success) return;
-    const db = await database();
-    await db`update orders set status='refunded' where id=${r.data.receipt} and status='refund_pending' and exists(select 1 from payment_events where payload->>'payment'=${r.data.payment_id} and payload->>'order'=orders.gateway_order_id and payload->>'event'='payment.captured')`;
-    return;
-  }
   if (!["payment.captured", "payment.failed"].includes(event.event)) return;
   const p = paymentSchema.parse(event.payload.payment.entity);
   if (!eventId || eventId.length > 200 || p.status !== event.event.slice(8))
@@ -47,14 +30,16 @@ export async function paymentEvent(raw: Buffer, sig: string, eventId: string) {
     await lockMatch(tx, record.match_id);
     const [o] =
       await tx`select * from orders where gateway_order_id=${p.order_id} for update`;
-    if (!o) reject(503, "ORDER_UNKNOWN", "Payment order is not available yet.");
+    if (!o || !isDemoOrder(o.gateway_order_id, o.id))
+      reject(409, "ORDER_UNKNOWN", "Demo payment order could not be matched.");
 
     const recorded =
       await tx`insert into payment_events(event_id,payload) values(${eventId},${tx.json({ event: event.event, payment: p.id, order: p.order_id })}) on conflict do nothing returning event_id`;
     if (!recorded.length) return;
     if (p.status === "failed") {
-      await tx`update orders set status='failed' where id=${o.id} and status='pending'`;
-      return;
+      const [failed] =
+        await tx`update orders set status='failed' where id=${o.id} and status='pending' returning id`;
+      return failed?.id as string | undefined;
     }
     if (["confirmed", "refunded", "refund_pending"].includes(o.status)) return;
     await advanceOffers(tx, o.match_id);
@@ -70,8 +55,8 @@ export async function paymentEvent(raw: Buffer, sig: string, eventId: string) {
       p.amount !== o.amount_paise ||
       p.currency !== "INR"
     ) {
-      await refund(p.id, o.id);
-      await tx`update orders set status='refund_pending' where id=${o.id}`;
+      await tx`insert into booking_refunds(order_id,payment_id,submitted_at) values(${o.id},${p.id},now()) on conflict do nothing`;
+      await tx`update orders set status='refunded' where id=${o.id}`;
     } else {
       for (const seat of o.seat_ids) {
         const [b] =

@@ -38,13 +38,29 @@ test("browse a match and retain seat filters after reload", async ({
         seats: [
           { seat, pricePaise: 1010 },
           { seat: { ...seat, id: 2, seatNumber: 2 }, pricePaise: 1011 },
+          {
+            seat: { ...seat, id: 3, seatNumber: 3, distanceM: 11 },
+            pricePaise: 1010,
+          },
+          {
+            seat: { ...seat, id: 4, seatNumber: 4, angleDeg: -6 },
+            pricePaise: 1010,
+          },
+          {
+            seat: { ...seat, id: 5, seatNumber: 5, covered: false },
+            pricePaise: 1010,
+          },
+          {
+            seat: { ...seat, id: 6, seatNumber: 6, accessible: false },
+            pricePaise: 1010,
+          },
         ],
       },
     }),
   );
   await page.route("**/api/v1/matches/1/availability", (route) =>
     route.fulfill({
-      json: { stands: { 3: { available: 1, held: [], sold: [2] } } },
+      json: { stands: { 3: { available: 5, held: [], sold: [2] } } },
     }),
   );
   await page.goto("/");
@@ -52,10 +68,14 @@ test("browse a match and retain seat filters after reload", async ({
   await page.getByRole("link", { name: /West stand/ }).click();
   await page.getByText("Seat filters", { exact: true }).click();
   await page.getByLabel("Max price").fill("10.10");
+  await page.getByLabel("Max distance").fill("10");
+  await page.getByLabel("Max angle").fill("5");
   await page.getByLabel("covered", { exact: true }).check();
   await page.getByLabel("accessible", { exact: true }).check();
   await page.reload();
   await page.getByText("Seat filters", { exact: true }).click();
+  await expect(page.getByLabel("Max distance")).toHaveValue("10");
+  await expect(page.getByLabel("Max angle")).toHaveValue("5");
   await expect(page.getByLabel("covered", { exact: true })).toBeChecked();
   await expect(page.getByLabel("accessible", { exact: true })).toBeChecked();
   await page.getByText("Seat list and 2D map", { exact: true }).click();

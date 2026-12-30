@@ -256,10 +256,10 @@ export function BookingExtras({ children }: { children: ReactNode }) {
                 </div>
                 <p>
                   {order.status === "refunded"
-                    ? "The payment provider confirmed your refund."
+                    ? "Your demo refund is complete."
                     : order.cancelledByFan && !order.refundSubmittedAt
                       ? "Your seats were released. Your refund request is waiting to be sent."
-                      : "Your refund is with the payment provider."}
+                      : "The demo gateway is processing your refund."}
                 </p>
               </li>
             ))}

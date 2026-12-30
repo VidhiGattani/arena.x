@@ -27,3 +27,40 @@ group "best available", split payment, resale and transfer, dynamic pricing.
 3. 3D preview and filters
 4. Load test, security pass, launch V1
 5. V2: cancellation, waitlist, rotating QR, directions
+
+## Feature verification checklist
+
+Checked on 2026-12-30 using the local practice match, PostgreSQL, Valkey and
+Chrome. A checked item passed in that test environment.
+
+### V1
+
+- [x] **3D seat preview** — orbit, zoom, seat-level view, replay and 2D fallback. Gray seats open preview only. Back to seats retains the stand and selection.
+- [x] **Seat filters** — price, distance, angle, cover and accessibility combine and persist on reload.
+- [x] **Timed seat holds** — countdown survives reload, expired checkout stops payment, and 500 competing requests produce exactly one hold.
+- [x] **Sign-in** — email verification and session sign-in with a local test mailbox.
+- [x] **Match list** — the practice fixture and its four stands load.
+- [x] **Seat map and availability** — 48 sample seats across four stands. A hold reduces the count and blocks selection from another tab.
+- [x] **Checkout and payment** — server price, duplicate order protection, confirmation from a signed server event, and demo decline feedback.
+- [x] **My tickets** — ticket and QR appear after confirmation and survive reload. Ticket details are restricted to the owner.
+- [x] **Gate scanner** — the scan API requires staff, accepts a valid ticket once, and rejects a repeat. The browser also displays the result.
+- [x] **Admin catalog import** — the sample manifest imports successfully and repeat import creates no duplicate match.
+
+### V2
+
+- [x] **Rotating QR** — current and previous 30-second codes work within the admission rules. Tampered and older codes are rejected.
+- [x] **Cancellation and refunds** — cancellation invalidates tickets, retries a failed refund submission, and shows queued, processing and completed states. Refunds are simulated.
+- [x] **Waitlist** — a freed seat gets a 15-minute offer, the deadline passes the seat to the next fan, and a claim goes through checkout.
+- [x] **Gate and step-free directions** — the owner can open both routes on sample data. The step-free route uses the ramp and excludes stairs.
+
+### Deferred features
+
+- [ ] **Food pre-orders** — pending a venue partner.
+- [ ] **Parking** — pending a venue partner.
+
+### Production verification
+
+- [ ] If real payments are introduced, verify provider capture, signed delivery and refunds in staging.
+- [ ] Verify Resend email delivery for account verification and waitlist offers.
+- [ ] Validate real stadium geometry and step-free routes with the venue.
+- [ ] Test QR scanning with a physical gate device and run the staging load, security and backup-restore checks.

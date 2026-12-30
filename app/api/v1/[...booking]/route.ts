@@ -16,7 +16,7 @@ import {
 } from "@/lib/booking/sales";
 import { getSecrets } from "@/lib/config";
 import { activeHold, ownedHold } from "@/lib/redis/holds";
-import { paymentEvent } from "@/lib/booking/payments";
+import { completeDemoPayment } from "@/lib/booking/demo-payment";
 import { myTickets, ticketCode, admit } from "@/lib/booking/ticketing";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,14 +43,6 @@ async function handle(
       )
         reject(403, "FORBIDDEN", "Maintenance access required.");
       return reply(await maintainBookings());
-    }
-    if (parts.join("/") === "webhooks/razorpay" && verb === "POST") {
-      await paymentEvent(
-        Buffer.from(await req.arrayBuffer()),
-        req.headers.get("x-razorpay-signature") ?? "",
-        req.headers.get("x-razorpay-event-id") ?? "",
-      );
-      return reply({ received: true });
     }
     if (
       resource === "matches" &&
@@ -115,8 +107,7 @@ async function handle(
         return reply({ hold: await activeHold(uid) });
       const hold = z.uuid().parse(id);
       if (verb === "GET") {
-        const h = await ownedHold(hold, uid),
-          config = await getSecrets();
+        const h = await ownedHold(hold, uid);
         const db = await database();
         const seats =
           await db`select s.id, sc.name as section, s.row_label as "rowLabel", s.seat_number as "seatNumber", m.title
@@ -136,11 +127,6 @@ async function handle(
             };
           }),
           serverNow: Date.now(),
-          paymentsConfigured: !!(
-            config.RAZORPAY_KEY_ID &&
-            config.RAZORPAY_KEY_SECRET &&
-            config.RAZORPAY_WEBHOOK_SECRET
-          ),
         });
       }
       if (verb === "DELETE") {
@@ -149,6 +135,14 @@ async function handle(
       }
     }
     if (resource === "orders") {
+      if (parts.length === 3 && action === "demo-payment" && verb === "POST") {
+        const outcome = z
+          .enum(["success", "failure"])
+          .parse((await req.json()).outcome);
+        return reply(
+          await completeDemoPayment(uid, z.uuid().parse(id), outcome),
+        );
+      }
       if (parts.length === 3 && action === "cancel" && verb === "POST")
         return reply(await cancelBooking(uid, z.uuid().parse(id)));
       if (parts.length === 1 && verb === "GET") {

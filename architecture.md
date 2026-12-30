@@ -11,8 +11,8 @@ flowchart LR
   U --> API[Next.js API on Amplify Hosting compute]
   API --> R[(Upstash Redis: holds, rate limits)]
   API --> DB[(Neon PostgreSQL: source of truth)]
-  API --> PG[Razorpay]
-  PG -- webhook --> API
+  API --> PG[Demo gateway]
+  PG -- signed event --> API
   API --> WF[Durable waitlist jobs, V2]
 ```
 
@@ -26,7 +26,7 @@ sequenceDiagram
   participant A as API
   participant R as Redis
   participant D as Postgres
-  participant P as Razorpay
+  participant P as Demo gateway
   U->>A: Hold seats
   A->>D: Check not already sold
   A->>R: Atomic set-if-free with expiry
@@ -34,7 +34,7 @@ sequenceDiagram
   A->>R: Verify and extend hold
   A->>P: Create order
   U->>P: Pay
-  P->>A: Signed webhook
+  P->>A: Signed event
   A->>D: Insert booking seats (unique)
   A->>R: Release hold
   A-->>U: Ticket (via status check)
@@ -45,11 +45,10 @@ sequenceDiagram
 |---|---|
 | User abandons | Redis key expires; seat is free |
 | Payment fails | Order marked failed; hold lapses or user retries |
-| Webhook twice | Event ID already stored; ignore |
-| Webhook late, seat free | Confirm |
-| Webhook late, seat held or sold to another | Refund |
+| Payment event twice | Event ID already stored; ignore |
+| Payment event late, seat free | Confirm |
+| Payment event late, seat held or sold to another | Refund |
 | Redis down | Stop new holds and checkouts; browsing still works |
-| Lost webhook | Reconciliation job asks the gateway about pending orders |
 
 ## Availability updates
 V1: clients poll a snapshot cached at the CDN for about 2 seconds. A stale map is safe

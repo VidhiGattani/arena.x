@@ -9,9 +9,8 @@ import {
   reserve,
 } from "@/lib/redis/holds";
 import { totalPaise } from "@/lib/domain/pricing";
-import { getSecrets, required } from "@/lib/config";
 import { advanceOffers } from "./waitlist";
-import { gatewayOrder } from "./gateway";
+import { demoOrderId, isDemoOrder } from "./gateway";
 export async function holdSeats(user: string, match: number, input: unknown) {
   const seats = ids.parse(input);
   await limit(user, "hold");
@@ -79,11 +78,7 @@ export async function releaseOwned(user: string, id: string) {
 export async function checkout(user: string, id: string, key: string) {
   await limit(user, "checkout");
   const db = await database();
-  const config = await getSecrets();
-  required(config.RAZORPAY_KEY_ID, "Razorpay key");
-  required(config.RAZORPAY_KEY_SECRET, "Razorpay secret");
-  required(config.RAZORPAY_WEBHOOK_SECRET, "Webhook secret");
-  await db.begin(async (tx) => {
+  return db.begin(async (tx) => {
     const h = await ownedHold(id, user);
     await lockMatch(tx, h.matchId);
     await ownedHold(id, user);
@@ -95,26 +90,19 @@ export async function checkout(user: string, id: string, key: string) {
         "KEY_CONFLICT",
         "This checkout key belongs to another request.",
       );
+    if (
+      existing?.gateway_order_id &&
+      !isDemoOrder(existing.gateway_order_id, id)
+    )
+      reject(409, "ORDER_MISMATCH", "This order cannot use demo payments.");
     if (existing?.status && existing.status !== "pending")
       reject(409, "ORDER_CLOSED", "This order is closed.");
     if (!existing) {
       if (!h.waitlistOffer) await extend(h);
-      await tx`insert into orders(id,user_id,match_id,seat_ids,amount_paise,idempotency_key) values(${id},${user},${h.matchId},${"{" + h.seatIds.join(",") + "}"}::int[],${h.amountPaise},${key})`;
+      await tx`insert into orders(id,user_id,match_id,seat_ids,amount_paise,idempotency_key,gateway_order_id) values(${id},${user},${h.matchId},${"{" + h.seatIds.join(",") + "}"}::int[],${h.amountPaise},${key},${demoOrderId(id)})`;
     }
-  });
-  // Commit the stable receipt before contacting the gateway so retries can recover it.
-  return db.begin(async (tx) => {
-    const [orderRow] =
-      await tx`select * from orders where id=${id} and user_id=${user} for update`;
-    const h = await ownedHold(id, user);
-    if (orderRow.status !== "pending")
-      reject(409, "ORDER_CLOSED", "This order is closed.");
-    const order = await gatewayOrder(
-      id,
-      orderRow.amount_paise,
-      orderRow.gateway_order_id,
-    );
-    await tx`update orders set gateway_order_id=${order.gatewayOrderId} where id=${id}`;
-    return { id, amountPaise: h.amountPaise, ...order };
+    if (existing && !existing.gateway_order_id)
+      await tx`update orders set gateway_order_id=${demoOrderId(id)} where id=${id}`;
+    return { id, amountPaise: h.amountPaise, gatewayOrderId: demoOrderId(id) };
   });
 }

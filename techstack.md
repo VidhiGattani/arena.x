@@ -7,7 +7,7 @@
 | Database | Neon PostgreSQL + Drizzle | Transactions and unique constraints |
 | Holds and limits | Upstash Redis | Atomic scripts and key expiry |
 | 3D | Three.js via React Three Fiber | Camera-based views in the browser |
-| Payments | Razorpay (test mode first) | UPI and Indian payment methods |
+| Payments | Built-in demo gateway | Simulated payment and refunds |
 | Auth | Better Auth | Keeps users in your own database |
 | Waitlist timers | Durable job service (V2 decision) | Durable waits |
 | Email | Resend | Ticket and waitlist messages |
