@@ -1,17 +1,17 @@
-# Graph Report - ArenaX  (2026-12-30)
+# Graph Report - ArenaX  (2026-12-31)
 
 ## Corpus Check
-- 89 files · ~36,252 words
+- 89 files · ~36,453 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .example 1, .css 1)
 
 ## Summary
-- 525 nodes · 1162 edges · 30 communities (23 shown, 7 thin omitted)
+- 528 nodes · 1165 edges · 29 communities (23 shown, 6 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6b702585`
+- Built from commit: `99cdce04`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,13 +43,12 @@
 - [...booking]/route.ts
 - vitest
 - catalog.tsx
-- @types/react-dom@^19.3.0
 
 ## God Nodes (most connected - your core abstractions)
 1. `database()` - 30 edges
 2. `reject()` - 28 edges
-3. `SeatBrowser()` - 23 edges
-4. `handle()` - 23 edges
+3. `handle()` - 23 edges
+4. `SeatBrowser()` - 23 edges
 5. `request()` - 22 edges
 6. `explain()` - 22 edges
 7. `react` - 21 edges
@@ -58,29 +57,29 @@
 10. `getSecrets()` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `hold()` --calls--> `explain()`  [EXTRACTED]
-  components/booking-cart.tsx → lib/browser-api.ts
-- `Home()` --calls--> `MatchList()`  [EXTRACTED]
-  app/page.tsx → components/catalog.tsx
+- `handle()` --calls--> `errorResponse()`  [EXTRACTED]
+  app/api/v1/[...booking]/route.ts → lib/api.ts
+- `handle()` --calls--> `getAuth()`  [EXTRACTED]
+  app/api/v1/[...booking]/route.ts → lib/auth.ts
+- `Page()` --calls--> `Checkout()`  [EXTRACTED]
+  app/checkout/[id]/page.tsx → components/checkout.tsx
 - `Page()` --calls--> `MatchScreen()`  [EXTRACTED]
   app/matches/[id]/page.tsx → components/catalog.tsx
 - `Page()` --calls--> `MatchScreen()`  [EXTRACTED]
   app/matches/[id]/seats/page.tsx → components/catalog.tsx
-- `SeatBrowser()` --calls--> `request()`  [EXTRACTED]
-  components/catalog.tsx → lib/browser-api.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 7 thin omitted)
+## Communities (29 total, 6 thin omitted)
 
 ### Community 0 - "schema.ts"
 Cohesion: 0.07
 Nodes (44): dynamic, GET(), POST(), runtime, dynamic, GET(), runtime, dynamic (+36 more)
 
 ### Community 1 - "devDependencies"
-Cohesion: 0.12
-Nodes (15): devDependencies, drizzle-kit@^0.31.11, eslint@^9.39.0, eslint-config-next@^15.5.31, @types/qrcode@^1.5.6, @types/react@^19.3.4, @types/three@0.188.0, typescript@^5.9.3 (+7 more)
+Cohesion: 0.11
+Nodes (17): devDependencies, drizzle-kit@^0.31.11, eslint@^9.39.0, eslint-config-next@^15.5.31, @types/qrcode@^1.5.6, @types/react@^19.3.4, @types/react-dom@^19.3.0, @types/three@0.188.0 (+9 more)
 
 ### Community 3 - "compilerOptions"
 Cohesion: 0.11
@@ -104,7 +103,7 @@ Nodes (8): Accessibility and mobile, Filters, Implemented first slice, Pages, Se
 
 ### Community 8 - "ArenaX"
 Cohesion: 0.10
-Nodes (16): AWS Amplify Hosting, Before deploying, API, ArenaX, Backend status, Booking integration tests, Catalog import, Checks (+8 more)
+Nodes (17): AWS Amplify Hosting, Before deploying, API, ArenaX, Backend status, Booking integration tests, Catalog import, Checks (+9 more)
 
 ### Community 9 - "skills.md"
 Cohesion: 0.22
@@ -135,12 +134,12 @@ Cohesion: 0.09
 Nodes (22): "accounts", "audit_log", "booking_seats", "match_seats", "matches", one_active_booking_per_seat, "orders", orders_by_user (+14 more)
 
 ### Community 20 - "dependencies"
-Cohesion: 0.11
-Nodes (18): dependencies, drizzle-orm@^0.45.4, ioredis@^6.2.0, next@^15.5.31, qrcode@^1.5.4, react@^19.3.1, react-dom@^19.3.1, @react-three/fiber@^9.8.2 (+10 more)
+Cohesion: 0.10
+Nodes (20): dependencies, @aws-sdk/client-ssm@^3.1197.0, drizzle-orm@^0.45.4, next@^15.5.31, qrcode@^1.5.4, react@^19.3.1, react-dom@^19.3.1, @react-three/fiber@^9.8.2 (+12 more)
 
 ### Community 21 - "package.json"
 Cohesion: 0.17
-Nodes (11): @aws-sdk/client-ssm@^3.1197.0, @react-three/drei@^10.7.9, @zxing/browser@^0.2.1, @types/node@^22.20.8, name, packageManager, private, @aws-sdk/client-ssm (+3 more)
+Nodes (11): ioredis@^6.2.0, @react-three/drei@^10.7.9, @types/node@^22.20.8, engines, node, name, packageManager, private (+3 more)
 
 ### Community 22 - "catalog.tsx"
 Cohesion: 0.09
@@ -167,21 +166,21 @@ Cohesion: 0.09
 Nodes (33): metadata, RootLayout(), Page(), Page(), Home(), Choice, CatalogProvider(), catalogQuery() (+25 more)
 
 ## Knowledge Gaps
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `catalog.tsx` to `catalog.tsx`, `dependencies`, `catalog.tsx`, `package.json`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `SeatBrowser()` (e.g. with `chooseStand()` and `pickAndPreview()`) actually correct?**
   _`SeatBrowser()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `schema.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.07456140350877193 - nodes in this community are weakly interconnected._
 - **Why does `drizzle-orm` connect `schema.ts` to `booking-http.mjs`, `[...booking]/route.ts`, `dependencies`, `package.json`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Should `devDependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Why does `zod` connect `[...booking]/route.ts` to `schema.ts`, `booking-http.mjs`, `dependencies`, `package.json`?**
   _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **Should `compilerOptions` be split into smaller, more focused modules?**

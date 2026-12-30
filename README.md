@@ -34,6 +34,37 @@ Run `corepack pnpm lint`, `corepack pnpm typecheck`, and `corepack pnpm test`. G
 
 See [hosting.md](hosting.md) for AWS Amplify Hosting setup.
 
+## Deploy to Vercel
+
+Import `VidhiGattani/ArenaX` in Vercel and use `main` as the production branch.
+Keep the Next.js framework preset, repository root, and default build settings.
+The project pins Node.js 22 and uses the checked-in pnpm lockfile.
+
+Add these values under the Vercel project's **Settings → Environment Variables**
+for **Production**.
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | Connection URL for a hosted PostgreSQL database |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Upstash credentials for seat holds |
+| `BETTER_AUTH_SECRET` | Random secret with at least 32 characters |
+| `BETTER_AUTH_URL` | Full production HTTPS origin, such as `https://arenax.vercel.app` |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Resend credentials and a verified sender for sign-up emails |
+| `ARENAX_MAINTENANCE_TOKEN` | Shared secret for the V2 maintenance scheduler, if used |
+
+Run the migration and import a match from a trusted shell with the hosted
+`DATABASE_URL` set.
+
+```sh
+corepack pnpm db:migrate
+corepack pnpm catalog:import examples/sample-match.json
+```
+
+Redeploy after setting or changing production variables. Check
+`/api/v1/health/ready` and `/api/v1/matches`, then verify an account, pick a seat
+from the imported match, and complete demo checkout. The QR ticket should appear
+under **My tickets**. The built-in gateway requires no payment credentials.
+
 ## V1 booking configuration
 
 Set a local `REDIS_URL` or both Upstash REST variables. Holds last eight minutes.

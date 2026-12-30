@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798654552.4365873,
-    "seen": 1798654665.120173,
-    "ast_hash": "ff0592f4d27d87c7a23703005653b390",
+    "mtime": 1798656247.7226856,
+    "seen": 1798656255.085025,
+    "ast_hash": "ef93403164ebb12854a8f0801768d16d",
     "semantic_hash": ""
   },
   "tests/unit/pricing.test.ts": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798654656.524863,
-    "seen": 1798654665.1201842,
-    "ast_hash": "afa681c2ab5c2af20731f6d82ddc59f1",
+    "mtime": 1798656247.725117,
+    "seen": 1798656255.085037,
+    "ast_hash": "b0f4886c716de701747aecddbbd22edc",
     "semantic_hash": ""
   },
   "architecture.md": {
