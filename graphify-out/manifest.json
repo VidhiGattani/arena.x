@@ -1,0 +1,518 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1797969668.0,
+    "seen": 1798098552.380429,
+    "ast_hash": "006012ec5a3dce23a1175d927b6408ad",
+    "semantic_hash": ""
+  },
+  "amplify.yml": {
+    "mtime": 1798094879.0,
+    "seen": 1798098552.380432,
+    "ast_hash": "a9510f9e246c10b130ac09506b5493da",
+    "semantic_hash": ""
+  },
+  "app/api/auth/[...all]/route.ts": {
+    "mtime": 1798095247.0,
+    "seen": 1798098552.380434,
+    "ast_hash": "16a51538804df1cee4bb623fb2068407",
+    "semantic_hash": ""
+  },
+  "app/api/v1/health/route.ts": {
+    "mtime": 1798095247.0,
+    "seen": 1798098552.380436,
+    "ast_hash": "1789c37f2b0b13b8b7b7581ebe2abbc1",
+    "semantic_hash": ""
+  },
+  "app/api/v1/matches/[id]/route.ts": {
+    "mtime": 1798385568.5923765,
+    "seen": 1798385574.6561868,
+    "ast_hash": "6a99b5394d2e6662f72fb2e84cf79612",
+    "semantic_hash": ""
+  },
+  "app/api/v1/matches/[id]/seats/route.ts": {
+    "mtime": 1798095247.0,
+    "seen": 1798098552.380437,
+    "ast_hash": "26307482f7698ef86a2bb5e6221338a3",
+    "semantic_hash": ""
+  },
+  "app/api/v1/matches/route.ts": {
+    "mtime": 1798095247.0,
+    "seen": 1798098552.380438,
+    "ast_hash": "e45d56e7ecbc6a7d217ec1d8500e1215",
+    "semantic_hash": ""
+  },
+  "app/layout.tsx": {
+    "mtime": 1798141282.584093,
+    "seen": 1798141481.7929049,
+    "ast_hash": "827d7e82800efd6d09b685f68284227d",
+    "semantic_hash": ""
+  },
+  "app/page.tsx": {
+    "mtime": 1798098914.8403647,
+    "seen": 1798098975.101998,
+    "ast_hash": "8f4e57ce4756c629be1aa04247c3699e",
+    "semantic_hash": ""
+  },
+  "drizzle.config.ts": {
+    "mtime": 1798094879.0,
+    "seen": 1798098552.38044,
+    "ast_hash": "0ceeeabe750f8e4c50fc5c29dc9c3087",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1798095498.0,
+    "seen": 1798098552.38044,
+    "ast_hash": "c8983af791e775cf6f59e936de2fe947",
+    "semantic_hash": ""
+  },
+  "lib/api.ts": {
+    "mtime": 1798095218.0,
+    "seen": 1798098552.3804412,
+    "ast_hash": "c355776fbf4f3b124b78086da4d4141d",
+    "semantic_hash": ""
+  },
+  "lib/auth.ts": {
+    "mtime": 1798141180.98152,
+    "seen": 1798141481.79292,
+    "ast_hash": "aec8a5a3a522ea6fe95d12b8482c1d6e",
+    "semantic_hash": ""
+  },
+  "lib/config.ts": {
+    "mtime": 1798652670.9488125,
+    "seen": 1798652705.174873,
+    "ast_hash": "d25b04c924f304038a13a075c8ca5039",
+    "semantic_hash": ""
+  },
+  "lib/db/index.ts": {
+    "mtime": 1798095218.0,
+    "seen": 1798098552.3804429,
+    "ast_hash": "f43b35301861508e5f5481e08dbe8f73",
+    "semantic_hash": ""
+  },
+  "lib/db/migrations/meta/0000_snapshot.json": {
+    "mtime": 1798095545.0,
+    "seen": 1798098552.3804429,
+    "ast_hash": "46dac3490c7ca50e8390a82b39a3ee39",
+    "semantic_hash": ""
+  },
+  "lib/db/migrations/meta/_journal.json": {
+    "mtime": 1798652519.0029092,
+    "seen": 1798652705.174877,
+    "ast_hash": "5b4c240c8165f805b75f2cf059f7e532",
+    "semantic_hash": ""
+  },
+  "lib/db/schema.ts": {
+    "mtime": 1798652518.0697238,
+    "seen": 1798652705.174878,
+    "ast_hash": "c690685b86f42f5f9d1c68079a96a2c3",
+    "semantic_hash": ""
+  },
+  "lib/domain/pricing.ts": {
+    "mtime": 1798095218.0,
+    "seen": 1798098552.380445,
+    "ast_hash": "5a302c3f86a1020734d239297bcba7ad",
+    "semantic_hash": ""
+  },
+  "next-env.d.ts": {
+    "mtime": 1798095666.0,
+    "seen": 1798098552.380446,
+    "ast_hash": "90426577ad8f38459f3e566411c85589",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1798652616.8563933,
+    "seen": 1798652705.174882,
+    "ast_hash": "31ddf6f3eb0c2ca45251137a4cea8cc3",
+    "semantic_hash": ""
+  },
+  "tests/unit/pricing.test.ts": {
+    "mtime": 1798095218.0,
+    "seen": 1798098552.380447,
+    "ast_hash": "cf175bd6a97193e1464c24c28c6325c2",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1798095666.0,
+    "seen": 1798098552.380449,
+    "ast_hash": "dce58cf1037fe2e6dfee4cc33f5a9fbb",
+    "semantic_hash": ""
+  },
+  "vitest.config.ts": {
+    "mtime": 1798094879.0,
+    "seen": 1798098552.380449,
+    "ast_hash": "43eb4898dce667a9a035d07c461bb46c",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797969668.0,
+    "seen": 1798098552.38045,
+    "ast_hash": "1f198c4e53d474b1eb69bb3d9a66ba4b",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798652670.9563797,
+    "seen": 1798652705.174892,
+    "ast_hash": "504e49305c80c3fca3df30e1108c79b6",
+    "semantic_hash": ""
+  },
+  "architecture.md": {
+    "mtime": 1798096042.0,
+    "seen": 1798098552.380451,
+    "ast_hash": "1cd55b6a4a7a308559c2b9296cebcb9b",
+    "semantic_hash": ""
+  },
+  "backend.md": {
+    "mtime": 1798652695.0181286,
+    "seen": 1798652705.174894,
+    "ast_hash": "84f4c660e44828d3e488eadffdccb8da",
+    "semantic_hash": ""
+  },
+  "database.md": {
+    "mtime": 1798652695.018425,
+    "seen": 1798652705.174894,
+    "ast_hash": "7682168c659c43a1b8a6cf540aaad8f7",
+    "semantic_hash": ""
+  },
+  "endpoints.md": {
+    "mtime": 1798652670.9585047,
+    "seen": 1798652705.174895,
+    "ast_hash": "234cb776f3470d332d882283f6e8ccae",
+    "semantic_hash": ""
+  },
+  "features.md": {
+    "mtime": 1797967668.0,
+    "seen": 1798098552.3804538,
+    "ast_hash": "f8c3e56c4e5e05197b0ccfe71d677a4f",
+    "semantic_hash": ""
+  },
+  "frontend.md": {
+    "mtime": 1798652847.8548942,
+    "seen": 1798652857.2211452,
+    "ast_hash": "e778e0c59ab7f19486d00d4db72c835f",
+    "semantic_hash": ""
+  },
+  "hosting.md": {
+    "mtime": 1798652703.947146,
+    "seen": 1798652705.174897,
+    "ast_hash": "15c956649680c8c24d8ab635e9a30dd1",
+    "semantic_hash": ""
+  },
+  "skills.md": {
+    "mtime": 1797967638.0,
+    "seen": 1798098552.380455,
+    "ast_hash": "d1d99d31bc37b00830a657ef304e6591",
+    "semantic_hash": ""
+  },
+  "techstack.md": {
+    "mtime": 1798096042.0,
+    "seen": 1798098552.380456,
+    "ast_hash": "0c812fd1a7a2838cfd3a74928010163e",
+    "semantic_hash": ""
+  },
+  "test-cases.md": {
+    "mtime": 1798141480.748455,
+    "seen": 1798141481.7929459,
+    "ast_hash": "8f188e3886bee8b16f87408e2baaa90a",
+    "semantic_hash": ""
+  },
+  "app/api/v1/health/ready/route.ts": {
+    "mtime": 1798098471.9749634,
+    "seen": 1798098552.380435,
+    "ast_hash": "f2bee211271f1026551d9bd5312a255d",
+    "semantic_hash": ""
+  },
+  "tests/unit/readiness.test.ts": {
+    "mtime": 1798098630.5842881,
+    "seen": 1798098631.027893,
+    "ast_hash": "5a71623eb4cc0d4797576987ec157537",
+    "semantic_hash": ""
+  },
+  "lib/db/migrations/0000_regular_skreet.sql": {
+    "mtime": 1798095545.0,
+    "seen": 1798098572.91688,
+    "ast_hash": "cc570a44723f021207ffe67f90dcf43b",
+    "semantic_hash": ""
+  },
+  "app/matches/[id]/page.tsx": {
+    "mtime": 1798098763.5640738,
+    "seen": 1798098797.513406,
+    "ast_hash": "9c7d193f923f2c405f81df8e420123b2",
+    "semantic_hash": ""
+  },
+  "app/matches/[id]/seats/page.tsx": {
+    "mtime": 1798098763.5675244,
+    "seen": 1798098797.513407,
+    "ast_hash": "915487be73e1b34f0c108329110309d3",
+    "semantic_hash": ""
+  },
+  "components/catalog.tsx": {
+    "mtime": 1798652617.7688484,
+    "seen": 1798652705.174853,
+    "ast_hash": "4f8ddf3e9bb0286dec70ad16b52cffa1",
+    "semantic_hash": ""
+  },
+  "playwright.config.ts": {
+    "mtime": 1798098790.1403792,
+    "seen": 1798098797.513418,
+    "ast_hash": "81958be3c117af8f6a046c3b21181d3c",
+    "semantic_hash": ""
+  },
+  "tests/e2e/catalog.spec.ts": {
+    "mtime": 1798385689.2768068,
+    "seen": 1798385698.327905,
+    "ast_hash": "dff849d9a49c89ff723225f294b899f0",
+    "semantic_hash": ""
+  },
+  "app/stadium/page.tsx": {
+    "mtime": 1798384871.449476,
+    "seen": 1798384947.426786,
+    "ast_hash": "cbd39b2e8b9ff592daeb47e36d7bbf1e",
+    "semantic_hash": ""
+  },
+  "components/seat-preview.tsx": {
+    "mtime": 1798652380.7781916,
+    "seen": 1798652389.2946298,
+    "ast_hash": "b1fbc1482f25fb945a2ae14619d6f0a9",
+    "semantic_hash": ""
+  },
+  "components/stadium-map.tsx": {
+    "mtime": 1798141282.6304803,
+    "seen": 1798141481.792914,
+    "ast_hash": "82e00100323cbc7edae5d62f96856883",
+    "semantic_hash": ""
+  },
+  "components/stadium-scene.tsx": {
+    "mtime": 1798652379.8604386,
+    "seen": 1798652389.294633,
+    "ast_hash": "da56d52277152eb6aa590c1a0cbb216c",
+    "semantic_hash": ""
+  },
+  "components/grandstand.tsx": {
+    "mtime": 1798386043.4918094,
+    "seen": 1798386050.8602839,
+    "ast_hash": "497c8e8150cf484c146cb90f8f00fbec",
+    "semantic_hash": ""
+  },
+  "components/stadium-seats.ts": {
+    "mtime": 1798385897.1697357,
+    "seen": 1798385918.9480152,
+    "ast_hash": "18d992b5aad574c20ed352b2596d389f",
+    "semantic_hash": ""
+  },
+  "components/stadium-surface.tsx": {
+    "mtime": 1798384498.06638,
+    "seen": 1798384517.474236,
+    "ast_hash": "1151d98cd4473da638dea4e669925068",
+    "semantic_hash": ""
+  },
+  "components/stadium-orbit.tsx": {
+    "mtime": 1798100117.1885471,
+    "seen": 1798100123.385338,
+    "ast_hash": "2c4001e1a46c2a0f53b0c23eeed41bbc",
+    "semantic_hash": ""
+  },
+  "app/api/v1/[...booking]/route.ts": {
+    "mtime": 1798652829.1333385,
+    "seen": 1798652857.221075,
+    "ast_hash": "f0854bb7376eee31e37c9acf8ec537d2",
+    "semantic_hash": ""
+  },
+  "app/checkout/[id]/page.tsx": {
+    "mtime": 1798141282.5804365,
+    "seen": 1798141481.792904,
+    "ast_hash": "0580ed5064fe3853580eeaf7ffe2d6d3",
+    "semantic_hash": ""
+  },
+  "app/scan/page.tsx": {
+    "mtime": 1798141282.5680192,
+    "seen": 1798141481.792908,
+    "ast_hash": "cc5d5ff4af7ce5daf148ad9fda2ee5ed",
+    "semantic_hash": ""
+  },
+  "app/sign-in/page.tsx": {
+    "mtime": 1798141282.5595343,
+    "seen": 1798141481.7929091,
+    "ast_hash": "7d34d702d557e2b589421b2139bc127d",
+    "semantic_hash": ""
+  },
+  "app/tickets/page.tsx": {
+    "mtime": 1798652829.9633138,
+    "seen": 1798652857.2210891,
+    "ast_hash": "8ac62a5e2247ea414aa73112dddbfdee",
+    "semantic_hash": ""
+  },
+  "components/booking-cart.tsx": {
+    "mtime": 1798385199.9373202,
+    "seen": 1798385211.715543,
+    "ast_hash": "0b2b87354c290e56aebbd4480ab523e4",
+    "semantic_hash": ""
+  },
+  "components/checkout.tsx": {
+    "mtime": 1798652617.7402043,
+    "seen": 1798652705.1748538,
+    "ast_hash": "7bfaa3916c270be832d8595f071b5b9b",
+    "semantic_hash": ""
+  },
+  "examples/sample-match.json": {
+    "mtime": 1798652616.8562677,
+    "seen": 1798652705.174863,
+    "ast_hash": "75f533b02720b66f8775393e94175021",
+    "semantic_hash": ""
+  },
+  "lib/booking/common.ts": {
+    "mtime": 1798141282.4754295,
+    "seen": 1798141481.79292,
+    "ast_hash": "6f78b8d94685f4fbfd350f53c076ca62",
+    "semantic_hash": ""
+  },
+  "lib/booking/gateway.ts": {
+    "mtime": 1798141282.4838,
+    "seen": 1798141481.792921,
+    "ast_hash": "f8d6496529633e07a0f786ecdf9a8a62",
+    "semantic_hash": ""
+  },
+  "lib/booking/payments.ts": {
+    "mtime": 1798652617.6893637,
+    "seen": 1798652705.174869,
+    "ast_hash": "80355a75650ee52e41cef16224358928",
+    "semantic_hash": ""
+  },
+  "lib/booking/sales.ts": {
+    "mtime": 1798652617.6805425,
+    "seen": 1798652705.17487,
+    "ast_hash": "69d7056e124c252019dadf76c7b511f2",
+    "semantic_hash": ""
+  },
+  "lib/booking/ticketing.ts": {
+    "mtime": 1798652617.6959543,
+    "seen": 1798652705.174871,
+    "ast_hash": "84d836049b84cf6536db6eb444ebdbcd",
+    "semantic_hash": ""
+  },
+  "lib/browser-api.ts": {
+    "mtime": 1798141282.5369012,
+    "seen": 1798141481.792924,
+    "ast_hash": "ebaf0b668a2e7f2b177d238f7efdc20c",
+    "semantic_hash": ""
+  },
+  "lib/domain/signatures.ts": {
+    "mtime": 1798141282.5313447,
+    "seen": 1798141481.792929,
+    "ast_hash": "89ba2114c063eba5872690b3648dada8",
+    "semantic_hash": ""
+  },
+  "lib/redis/holds.ts": {
+    "mtime": 1798652518.093466,
+    "seen": 1798652705.174881,
+    "ast_hash": "ed1ce0cd1883d98d0e3ab91f82ffccc2",
+    "semantic_hash": ""
+  },
+  "scripts/import-match.mjs": {
+    "mtime": 1798385568.571173,
+    "seen": 1798385574.656221,
+    "ast_hash": "192325a1bddaebb44ec2811c8234689c",
+    "semantic_hash": ""
+  },
+  "tests/e2e/booking.spec.ts": {
+    "mtime": 1798652848.5128865,
+    "seen": 1798652857.22113,
+    "ast_hash": "c3fd71a6c6c75e1881a8c0d9244317be",
+    "semantic_hash": ""
+  },
+  "tests/integration/booking-http.mjs": {
+    "mtime": 1798652671.6817775,
+    "seen": 1798652705.174886,
+    "ast_hash": "c1ca425062837e89bb5d5235e551b393",
+    "semantic_hash": ""
+  },
+  "tests/integration/booking.test.ts": {
+    "mtime": 1798652671.6465745,
+    "seen": 1798652705.174887,
+    "ast_hash": "b14d513aab8940a56fa0f2038510109f",
+    "semantic_hash": ""
+  },
+  "tests/support/razorpay-stub.cjs": {
+    "mtime": 1798141442.9726815,
+    "seen": 1798141481.792935,
+    "ast_hash": "317156e80631e95960be51f48f63f646",
+    "semantic_hash": ""
+  },
+  "tests/unit/booking.test.ts": {
+    "mtime": 1798141282.6665041,
+    "seen": 1798141481.7929358,
+    "ast_hash": "0afb9f48a89185828f63d3c4521f4d78",
+    "semantic_hash": ""
+  },
+  "components/cricket-replay.tsx": {
+    "mtime": 1798384512.2324228,
+    "seen": 1798384517.47423,
+    "ast_hash": "da6e09ab1c567117fb41c206f572bb5b",
+    "semantic_hash": ""
+  },
+  "components/stadium-details.tsx": {
+    "mtime": 1798384567.8231747,
+    "seen": 1798384572.015536,
+    "ast_hash": "98aa4100ddce78b57972b67addd9b482",
+    "semantic_hash": ""
+  },
+  "components/ticket-extras.tsx": {
+    "mtime": 1798652829.9506783,
+    "seen": 1798652857.2211,
+    "ast_hash": "cc4d83518323ae0c24a0c38b22172938",
+    "semantic_hash": ""
+  },
+  "lib/booking/cancellation.ts": {
+    "mtime": 1798652617.6428714,
+    "seen": 1798652705.174865,
+    "ast_hash": "654d6be33c331ad991e0397fc826fdab",
+    "semantic_hash": ""
+  },
+  "lib/booking/directions.ts": {
+    "mtime": 1798652671.6887858,
+    "seen": 1798652705.174867,
+    "ast_hash": "c78ff2ba1f2d6cf82a3207f9204c1dc1",
+    "semantic_hash": ""
+  },
+  "lib/booking/maintenance.ts": {
+    "mtime": 1798652617.6653938,
+    "seen": 1798652705.174869,
+    "ast_hash": "f2b995eda381a240cdc2e9d605506e1d",
+    "semantic_hash": ""
+  },
+  "lib/booking/waitlist.ts": {
+    "mtime": 1798652671.6951568,
+    "seen": 1798652705.174871,
+    "ast_hash": "afdc810d356ca10e73ed3cad8d86e17e",
+    "semantic_hash": ""
+  },
+  "lib/db/migrations/0001_v2_refunds_waitlist.sql": {
+    "mtime": 1798652519.0030036,
+    "seen": 1798652705.1748748,
+    "ast_hash": "62ac7b00fc0bf1f05f7b5e3da8e03d78",
+    "semantic_hash": ""
+  },
+  "lib/db/migrations/meta/0001_snapshot.json": {
+    "mtime": 1798652519.0027092,
+    "seen": 1798652705.174876,
+    "ast_hash": "b10e14bbbcedd5b91f12a6e477a06a81",
+    "semantic_hash": ""
+  },
+  "lib/domain/directions.ts": {
+    "mtime": 1798652617.704097,
+    "seen": 1798652705.174879,
+    "ast_hash": "fe558fabca63c5354c90063f448bca56",
+    "semantic_hash": ""
+  },
+  "scripts/booking-maintenance.mjs": {
+    "mtime": 1798652617.7990186,
+    "seen": 1798652705.1748831,
+    "ast_hash": "ab610067f5d713e9c136adbe283a98d0",
+    "semantic_hash": ""
+  },
+  "pnpm-lock.yaml": {
+    "mtime": 1798100234.042227,
+    "seen": 1798141481.792947,
+    "ast_hash": "543eb9dc1317c536bb2a0f95f8b1b939",
+    "semantic_hash": ""
+  }
+}

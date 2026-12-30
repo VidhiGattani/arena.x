@@ -1,0 +1,874 @@
+:root {
+  color-scheme: light;
+  --ink: #172d25;
+  --paper: #f7f6ec;
+  --lime: #dbfa71;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header {
+  border-bottom: 1px solid #cad1bf;
+}
+nav,
+main {
+  max-width: 1152px;
+  margin: auto;
+  padding: 20px clamp(20px, 5vw, 64px);
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+a {
+  color: inherit;
+  text-underline-offset: 5px;
+}
+.brand {
+  font-size: 29px;
+  letter-spacing: -2px;
+  font-weight: 900;
+  text-decoration: none;
+}
+.brand span {
+  color: #538023;
+}
+main {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  padding: clamp(30px, 5vw, 70px);
+  background: #153d31;
+  color: var(--paper);
+}
+.kicker {
+  font:
+    700 0.78rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero .kicker {
+  color: var(--lime);
+}
+h1 {
+  font-size: clamp(56px, 10vw, 132px);
+  line-height: 0.89;
+  letter-spacing: -0.075em;
+  margin: 24px 0 10px;
+}
+h1 em {
+  color: var(--lime);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+.title {
+  font-size: clamp(44px, 7vw, 78px);
+  line-height: 1.05;
+}
+.field {
+  position: absolute;
+  right: -7%;
+  top: -19%;
+  width: 56%;
+  height: 147%;
+  transform: rotate(-24deg);
+  border: 1px solid #a1c67e;
+  border-radius: 48%;
+  background: repeating-linear-gradient(90deg, #28533d 0 9%, #315b43 9% 18%);
+  z-index: -1;
+  box-shadow:
+    0 0 0 10px #153d31,
+    0 0 0 11px #638368,
+    0 0 0 27px #153d31,
+    0 0 0 28px #4a7056;
+}
+.field i {
+  position: absolute;
+  inset: 20% 16%;
+  border: 1px dashed #bfd395;
+  border-radius: 50%;
+}
+.field b {
+  position: absolute;
+  inset: 38% 44%;
+  background: #d2c58c;
+  border-block: 5px double #fff4c3;
+}
+section {
+  margin-top: 40px;
+}
+h2 {
+  font-size: clamp(27px, 4vw, 42px);
+  letter-spacing: -0.06em;
+  margin: 0 0 18px;
+}
+.notice,
+li {
+  padding: 22px 26px;
+  background: #eeefe2;
+  border-left: 4px solid #68864a;
+}
+.notice p {
+  margin: 5px 0 0;
+  color: #475846;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  margin-bottom: 8px;
+}
+li a {
+  text-decoration: none;
+  display: block;
+}
+li a:hover strong {
+  text-decoration: underline;
+}
+small {
+  display: block;
+}
+label {
+  display: block;
+  font-weight: 600;
+  text-transform: none;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 20px;
+  background: #eeefe2;
+}
+.filters label {
+  max-width: 100%;
+}
+select,
+input[type="number"],
+button {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #7c8e7d;
+  border-radius: 4px;
+  background: white;
+  color: var(--ink);
+}
+select,
+input[type="number"] {
+  display: block;
+  max-width: 100%;
+  margin: 5px 0;
+}
+input[type="number"] {
+  width: 10rem;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #467921;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .field {
+    right: -25%;
+    width: 66%;
+  }
+  .hero {
+    padding: 28px 21px;
+  }
+  .filters label {
+    flex: 1 1 42%;
+  }
+  nav {
+    padding-block: 12px;
+  }
+}
+.stadium-map,
+.seat-plan {
+  margin: 20px 0;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 16px;
+}
+.stadium-map {
+  background: #173b30;
+  color: #f6f8ed;
+}
+.stadium-map svg {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 32vw, 360px);
+}
+.stadium-map path {
+  cursor: pointer;
+}
+.stadium-map path:focus-visible {
+  stroke: white;
+  stroke-width: 5;
+}
+.seat-plan {
+  background: #e4eadc;
+}
+.seat-plan canvas {
+  display: block;
+  width: 100%;
+  height: 210px;
+  cursor: crosshair;
+}
+figcaption {
+  font-weight: 750;
+}
+figcaption small {
+  font-weight: 400;
+}
+.scene {
+  height: clamp(230px, 42vw, 460px);
+  overflow: hidden;
+  border-radius: 12px;
+}
+.scene canvas {
+  touch-action: none;
+}
+.preview {
+  margin: 16px 0;
+  padding: 20px;
+  border: 1px solid #94a794;
+  border-radius: 12px;
+  background: #f5f6ed;
+}
+.preview h3 {
+  margin: 0;
+}
+.preview button {
+  margin-bottom: 10px;
+}
+.seat-controls,
+.view-tools,
+.preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.seat-controls {
+  margin: 22px 0;
+}
+.seat-controls select {
+  min-width: 170px;
+}
+.preview-heading {
+  justify-content: space-between;
+}
+.preview-heading .kicker {
+  margin: 0 0 4px;
+  color: #507052;
+}
+.preview-heading h3 {
+  font-size: clamp(24px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.preview-heading strong {
+  font:
+    600 0.86rem/1.5 ui-monospace,
+    monospace;
+}
+.view-tools {
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+.view-tools label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.view-tools button {
+  margin: 0;
+}
+.view-tools span {
+  margin-right: auto;
+}
+.scene {
+  background: #c7dedf;
+}
+.scene canvas:active {
+  cursor: grabbing;
+}
+.scene canvas {
+  cursor: grab;
+}
+.view-tools input {
+  accent-color: #376348;
+  max-width: 100px;
+}
+.seat-pick-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+  margin: 8px 0;
+}
+.seat-pick-tools button {
+  background: #244c3c;
+  color: white;
+  font-weight: 650;
+}
+.seat-pick-tools span {
+  font-size: 0.9rem;
+}
+.scene {
+  position: relative;
+}
+.stadium-tooltip {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  pointer-events: none;
+  background: #163c30f5;
+  color: #fff;
+  padding: 9px 14px;
+  border: 1px solid #a7bc90;
+  border-radius: 8px;
+  box-shadow: 0 3px 14px #152e2426;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.stadium-tooltip small {
+  color: #def2ae;
+  font-weight: 500;
+}
+.nav-links,
+.booking-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.booking-form {
+  flex-direction: column;
+  max-width: 28rem;
+  margin: 1.5rem 0;
+}
+.booking-form input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #819080;
+  border-radius: 5px;
+}
+.booking-form button {
+  align-self: start;
+}
+main video {
+  max-width: 100%;
+}
+li img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.stadium-explorer {
+  max-width: 1440px;
+  padding-top: clamp(16px, 3vw, 36px);
+}
+.stadium-explorer h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: -0.06em;
+}
+.explorer-caption {
+  margin: 5px 0 16px;
+  color: #4d665a;
+}
+.explorer-preview {
+  margin: 0;
+  background: #fffefa;
+  border-color: #d7dfd4;
+  padding: clamp(12px, 2vw, 22px);
+}
+.explorer-preview .preview-heading {
+  margin-bottom: 14px;
+  gap: 8px;
+}
+.explorer-preview .preview-heading h3 {
+  font-size: 0.82rem;
+  letter-spacing: 0.005em;
+  color: #415d50;
+  background: #e8f0e7;
+  border-radius: 5px;
+  padding: 6px 9px;
+}
+.explorer-preview .preview-heading strong {
+  font-family: inherit;
+  font-size: 1rem;
+}
+.explorer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 245px);
+  gap: clamp(12px, 2vw, 22px);
+}
+.explorer-layout aside {
+  min-width: 0;
+  background: #f0f4ec;
+  padding: 15px;
+  border-radius: 10px;
+  align-self: start;
+}
+.explorer-viewer {
+  min-width: 0;
+}
+.explorer-viewer .scene {
+  height: clamp(310px, 42vw, 510px);
+}
+.explorer-picker select {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 12px;
+}
+.explorer-seat-fields {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+.explorer-maps summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.explorer-maps .stadium-map,
+.explorer-maps .seat-plan {
+  padding: 10px;
+  margin: 5px 0 10px;
+}
+.explorer-maps .stadium-map svg {
+  height: 150px;
+}
+.explorer-maps .seat-plan canvas {
+  height: 150px;
+}
+.explorer-preview button {
+  margin: 0;
+  min-height: 40px;
+}
+.explorer-preview .view-toggle {
+  margin-top: 6px;
+}
+.explorer-preview .seat-pick-tools {
+  margin: 0 0 9px;
+  align-items: center;
+  min-height: 24px;
+}
+.stadium-toolbar {
+  gap: 8px 12px;
+  color: #435b50;
+}
+@media (max-width: 720px) {
+  .explorer-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .explorer-viewer .scene {
+    height: clamp(280px, 58vw, 410px);
+  }
+  .explorer-preview .seat-pick-tools span {
+    flex: 1;
+    min-width: 135px;
+  }
+}
+
+.booking-explorer .explorer-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 300px);
+}
+.booking-explorer section {
+  margin-top: 18px;
+}
+.booking-explorer .preview {
+  margin-top: 0;
+}
+.booking-summary {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #c8d2c3;
+}
+.booking-summary h2 {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.booking-summary li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: transparent;
+  padding: 6px 0;
+  border: 0;
+  font-size: 0.88rem;
+}
+.booking-summary li button {
+  font-size: 0.8rem;
+}
+.booking-summary > small {
+  margin-top: 7px;
+}
+.checkout-action {
+  display: inline-block;
+  background: #244c3c;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.booking-summary .checkout-action {
+  width: 100%;
+}
+.checkout-action:disabled {
+  background: #dbe3d8;
+  color: #485d51;
+  cursor: default;
+}
+.booking-explorer .filters {
+  padding: 0;
+  background: none;
+  gap: 8px;
+}
+@media (max-width: 800px) {
+  .booking-explorer .explorer-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.checkout-page {
+  max-width: 680px;
+}
+.checkout-page h1 {
+  font-size: clamp(38px, 7vw, 62px);
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  margin: 0 0 6px;
+}
+.checkout-match {
+  margin: 0;
+  color: #4c6256;
+}
+.checkout-card {
+  background: #fffefa;
+  border: 1px solid #d5ded3;
+  border-radius: 16px;
+  padding: clamp(14px, 4vw, 27px);
+  margin-top: 18px;
+}
+.checkout-overview,
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.checkout-card h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.hold-clock {
+  color: #254838;
+  background: #e8f1e6;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+.hold-clock strong {
+  font-variant-numeric: tabular-nums;
+}
+.hold-clock[data-expiring="true"] {
+  background: #faead9;
+  color: #723f17;
+}
+.checkout-seats {
+  margin: 12px 0 18px;
+}
+.checkout-seats li {
+  padding: 9px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #e7ece4;
+  margin: 0;
+}
+.checkout-seats small {
+  color: #4d665a;
+}
+.checkout-total {
+  font-size: 1.08rem;
+  margin: 0 0 15px;
+}
+.checkout-total strong {
+  font-size: 1.45rem;
+}
+.pay-action {
+  width: 100%;
+  min-height: 48px;
+}
+.checkout-secondary {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+.link-button {
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.confirmed-tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+.confirmed-tickets li {
+  background: #f0f4ec;
+  border: 1px solid #d7dfd4;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 0;
+  min-width: 0;
+}
+.confirmed-tickets small {
+  color: #435b50;
+}
+.confirmed-tickets img {
+  width: min(100%, 220px);
+  height: auto;
+  margin: 10px auto 0;
+  border-radius: 6px;
+}
+
+.match-stands {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 0;
+}
+.match-stands legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 7px;
+}
+.match-stands button {
+  text-align: left;
+  line-height: 1.2;
+  font-size: 0.84rem;
+  min-height: 48px;
+}
+.match-stands button small {
+  margin-top: 4px;
+  color: #496157;
+}
+.match-stands button[aria-pressed="true"] {
+  background: #dbeab9;
+  border-color: #50734e;
+  box-shadow: inset 0 0 0 1px #50734e;
+}
+
+.match-stands .stand-count {
+  font-weight: 650;
+  color: #285649;
+}
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.seat-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.81rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.seat-legend span {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 4px;
+  font-weight: 800;
+  color: #142b24;
+}
+.seat-legend [data-color="available"] {
+  background: #35ba81;
+}
+.seat-legend [data-color="selected"] {
+  background: #ffdc52;
+}
+.seat-legend [data-color="unavailable"],
+.seat-legend [data-color="unknown"] {
+  background: #a0aaa8;
+}
+
+.scene.has-hit canvas {
+  cursor: pointer;
+}
+.preview-only {
+  border-left: 3px solid #747879;
+  padding: 7px 9px;
+  margin: 0 0 12px;
+  color: #354c43;
+  font-size: 0.88rem;
+  background: #e5e9e4;
+}
+
+.explorer-preview .back-to-seats {
+  margin: 0 0 10px;
+  min-height: 44px;
+}
+
+.ticket-wallet {
+  max-width: 850px;
+}
+.ticket-wallet h1 {
+  font-size: clamp(38px, 7vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  margin: 0 0 14px;
+}
+.wallet-section {
+  margin: 24px 0;
+}
+.wallet-section h2 {
+  font-size: 1.42rem;
+  letter-spacing: -0.035em;
+  margin: 0 0 10px;
+}
+.wallet-section summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.wallet-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wallet-card {
+  background: #fffefa;
+  border: 1px solid #d5ded3;
+  border-radius: 12px;
+  padding: clamp(13px, 3vw, 20px);
+  margin: 0;
+}
+.wallet-card p {
+  margin: 8px 0;
+  color: #435b50;
+}
+.wallet-card-heading,
+.offer-deadline,
+.ticket-actions,
+.wallet-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.wallet-card-heading,
+.offer-deadline {
+  justify-content: space-between;
+}
+.wallet-card small {
+  color: #435b50;
+}
+.wallet-status {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #e9ece7;
+  color: #374a40;
+  font-weight: 650;
+  font-size: 0.82rem;
+}
+.wallet-status[data-tone="ready"],
+.wallet-notice {
+  background: #e2efdf;
+  color: #214633;
+}
+.wallet-status[data-tone="pending"] {
+  background: #faead9;
+  color: #723f17;
+}
+.wallet-notice {
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.offer-card {
+  border-color: #80a979;
+}
+.offer-deadline {
+  background: #eff5e8;
+  padding: 8px 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.offer-deadline strong {
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+.wallet-secondary {
+  margin-left: 10px;
+}
+.ticket-directions {
+  margin-top: 9px;
+}
+.ticket-actions button,
+.wallet-card > .checkout-action {
+  min-height: 42px;
+}
+.directions-panel {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #eef3eb;
+  border-radius: 8px;
+}
+.directions-panel ol {
+  padding-inline-start: 24px;
+  margin-bottom: 0;
+}
+.directions-panel li {
+  background: none;
+  padding: 2px 0;
+  border: 0;
+  margin: 0;
+}
+.wallet-footer {
+  margin-top: 14px;
+}

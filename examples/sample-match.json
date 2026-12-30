@@ -1,0 +1,800 @@
+{
+  "importId": "sample-practice-2030",
+  "title": "Practice fixture (sample)",
+  "stadium": {
+    "name": "Sample stadium",
+    "geometry": {
+      "directions": {
+        "illustrative": true,
+        "nodes": {
+          "A": "Gate A",
+          "A-concourse": "North-east stand concourse",
+          "A-A": "Row A",
+          "A-B": "Row B",
+          "B": "Gate B",
+          "B-concourse": "South-east stand concourse",
+          "B-A": "Row A",
+          "B-B": "Row B",
+          "C": "Gate C",
+          "C-concourse": "South-west stand concourse",
+          "C-A": "Row A",
+          "C-B": "Row B",
+          "D": "Gate D",
+          "D-concourse": "North-west stand concourse",
+          "D-A": "Row A",
+          "D-B": "Row B"
+        },
+        "edges": [
+          {
+            "from": "A",
+            "to": "A-concourse",
+            "metres": 18,
+            "kind": "level",
+            "instruction": "From Gate A, follow the concourse to the North-east stand."
+          },
+          {
+            "from": "A-concourse",
+            "to": "A-A",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row A."
+          },
+          {
+            "from": "A-concourse",
+            "to": "A-A",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row A."
+          },
+          {
+            "from": "A-concourse",
+            "to": "A-B",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row B."
+          },
+          {
+            "from": "A-concourse",
+            "to": "A-B",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row B."
+          },
+          {
+            "from": "B",
+            "to": "B-concourse",
+            "metres": 18,
+            "kind": "level",
+            "instruction": "From Gate B, follow the concourse to the South-east stand."
+          },
+          {
+            "from": "B-concourse",
+            "to": "B-A",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row A."
+          },
+          {
+            "from": "B-concourse",
+            "to": "B-A",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row A."
+          },
+          {
+            "from": "B-concourse",
+            "to": "B-B",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row B."
+          },
+          {
+            "from": "B-concourse",
+            "to": "B-B",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row B."
+          },
+          {
+            "from": "C",
+            "to": "C-concourse",
+            "metres": 18,
+            "kind": "level",
+            "instruction": "From Gate C, follow the concourse to the South-west stand."
+          },
+          {
+            "from": "C-concourse",
+            "to": "C-A",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row A."
+          },
+          {
+            "from": "C-concourse",
+            "to": "C-A",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row A."
+          },
+          {
+            "from": "C-concourse",
+            "to": "C-B",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row B."
+          },
+          {
+            "from": "C-concourse",
+            "to": "C-B",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row B."
+          },
+          {
+            "from": "D",
+            "to": "D-concourse",
+            "metres": 18,
+            "kind": "level",
+            "instruction": "From Gate D, follow the concourse to the North-west stand."
+          },
+          {
+            "from": "D-concourse",
+            "to": "D-A",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row A."
+          },
+          {
+            "from": "D-concourse",
+            "to": "D-A",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row A."
+          },
+          {
+            "from": "D-concourse",
+            "to": "D-B",
+            "metres": 12,
+            "kind": "stairs",
+            "instruction": "Take the stairs to Row B."
+          },
+          {
+            "from": "D-concourse",
+            "to": "D-B",
+            "metres": 24,
+            "kind": "ramp",
+            "instruction": "Follow the ramp to the entrance for Row B."
+          }
+        ],
+        "gates": {
+          "A": "A",
+          "B": "B",
+          "C": "C",
+          "D": "D"
+        },
+        "rows": {
+          "North-east stand": {
+            "A": "A-A",
+            "B": "A-B"
+          },
+          "South-east stand": {
+            "A": "B-A",
+            "B": "B-B"
+          },
+          "South-west stand": {
+            "A": "C-A",
+            "B": "C-B"
+          },
+          "North-west stand": {
+            "A": "D-A",
+            "B": "D-B"
+          }
+        }
+      }
+    }
+  },
+  "startsAt": "2030-01-12T14:00:00Z",
+  "salesOpenAt": "2026-01-01T00:00:00Z",
+  "sections": [
+    {
+      "name": "North-east stand",
+      "gate": "A",
+      "seats": [
+        {
+          "row": "A",
+          "number": 1,
+          "x": 9.178,
+          "y": 0.0,
+          "z": -68.084,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 2,
+          "x": 10.131,
+          "y": 0.0,
+          "z": -67.949,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 3,
+          "x": 11.081,
+          "y": 0.0,
+          "z": -67.8,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 4,
+          "x": 12.029,
+          "y": 0.0,
+          "z": -67.639,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 5,
+          "x": 12.975,
+          "y": 0.0,
+          "z": -67.464,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 6,
+          "x": 13.918,
+          "y": 0.0,
+          "z": -67.275,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "B",
+          "number": 1,
+          "x": 9.552,
+          "y": 0.85,
+          "z": -70.859,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 2,
+          "x": 10.543,
+          "y": 0.85,
+          "z": -70.718,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 3,
+          "x": 11.532,
+          "y": 0.85,
+          "z": -70.564,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 4,
+          "x": 12.519,
+          "y": 0.85,
+          "z": -70.395,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 5,
+          "x": 13.503,
+          "y": 0.85,
+          "z": -70.213,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 6,
+          "x": 14.485,
+          "y": 0.85,
+          "z": -70.017,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        }
+      ]
+    },
+    {
+      "name": "South-east stand",
+      "gate": "B",
+      "seats": [
+        {
+          "row": "A",
+          "number": 1,
+          "x": 68.084,
+          "y": 0.0,
+          "z": 9.178,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 2,
+          "x": 67.949,
+          "y": 0.0,
+          "z": 10.131,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 3,
+          "x": 67.8,
+          "y": 0.0,
+          "z": 11.081,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 4,
+          "x": 67.639,
+          "y": 0.0,
+          "z": 12.029,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 5,
+          "x": 67.464,
+          "y": 0.0,
+          "z": 12.975,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 6,
+          "x": 67.275,
+          "y": 0.0,
+          "z": 13.918,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "B",
+          "number": 1,
+          "x": 70.859,
+          "y": 0.85,
+          "z": 9.552,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 2,
+          "x": 70.718,
+          "y": 0.85,
+          "z": 10.543,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 3,
+          "x": 70.564,
+          "y": 0.85,
+          "z": 11.532,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 4,
+          "x": 70.395,
+          "y": 0.85,
+          "z": 12.519,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 5,
+          "x": 70.213,
+          "y": 0.85,
+          "z": 13.503,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 6,
+          "x": 70.017,
+          "y": 0.85,
+          "z": 14.485,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        }
+      ]
+    },
+    {
+      "name": "South-west stand",
+      "gate": "C",
+      "seats": [
+        {
+          "row": "A",
+          "number": 1,
+          "x": -9.178,
+          "y": 0.0,
+          "z": 68.084,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 2,
+          "x": -10.131,
+          "y": 0.0,
+          "z": 67.949,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 3,
+          "x": -11.081,
+          "y": 0.0,
+          "z": 67.8,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 4,
+          "x": -12.029,
+          "y": 0.0,
+          "z": 67.639,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 5,
+          "x": -12.975,
+          "y": 0.0,
+          "z": 67.464,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 6,
+          "x": -13.918,
+          "y": 0.0,
+          "z": 67.275,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "B",
+          "number": 1,
+          "x": -9.552,
+          "y": 0.85,
+          "z": 70.859,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 2,
+          "x": -10.543,
+          "y": 0.85,
+          "z": 70.718,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 3,
+          "x": -11.532,
+          "y": 0.85,
+          "z": 70.564,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 4,
+          "x": -12.519,
+          "y": 0.85,
+          "z": 70.395,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 5,
+          "x": -13.503,
+          "y": 0.85,
+          "z": 70.213,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 6,
+          "x": -14.485,
+          "y": 0.85,
+          "z": 70.017,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        }
+      ]
+    },
+    {
+      "name": "North-west stand",
+      "gate": "D",
+      "seats": [
+        {
+          "row": "A",
+          "number": 1,
+          "x": -68.084,
+          "y": 0.0,
+          "z": -9.178,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 2,
+          "x": -67.949,
+          "y": 0.0,
+          "z": -10.131,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": true,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 3,
+          "x": -67.8,
+          "y": 0.0,
+          "z": -11.081,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 4,
+          "x": -67.639,
+          "y": 0.0,
+          "z": -12.029,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 5,
+          "x": -67.464,
+          "y": 0.0,
+          "z": -12.975,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "A",
+          "number": 6,
+          "x": -67.275,
+          "y": 0.0,
+          "z": -13.918,
+          "distanceM": 68.7,
+          "angleDeg": 0.96,
+          "covered": false,
+          "accessible": false,
+          "pricePaise": 125000
+        },
+        {
+          "row": "B",
+          "number": 1,
+          "x": -70.859,
+          "y": 0.85,
+          "z": -9.552,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 2,
+          "x": -70.718,
+          "y": 0.85,
+          "z": -10.543,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 3,
+          "x": -70.564,
+          "y": 0.85,
+          "z": -11.532,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 4,
+          "x": -70.395,
+          "y": 0.85,
+          "z": -12.519,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 5,
+          "x": -70.213,
+          "y": 0.85,
+          "z": -13.503,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        },
+        {
+          "row": "B",
+          "number": 6,
+          "x": -70.017,
+          "y": 0.85,
+          "z": -14.485,
+          "distanceM": 71.5,
+          "angleDeg": 1.6,
+          "covered": true,
+          "accessible": false,
+          "pricePaise": 100000
+        }
+      ]
+    }
+  ]
+}
